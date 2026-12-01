@@ -50,7 +50,7 @@ export function WorkoutCard({ w, byId, units, prCount, onClick }: { w: Workout; 
             {byId[we.exerciseId]?.name ?? 'Deleted exercise'}
           </li>
         ))}
-        {w.exercises.length > 5 && <li className="text-text-3">+{w.exercises.length - 5} more</li>}
+        {w.exercises.length > 5 && <li className="text-text-2">+{w.exercises.length - 5} more</li>}
       </ul>
     </button>
   );

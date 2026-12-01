@@ -19,7 +19,7 @@ export function TabBar() {
               to={t.to}
               className={({ isActive }) =>
                 `flex h-full flex-col items-center justify-center gap-0.5 text-[10.5px] font-medium tracking-tight transition-colors md:flex-row md:gap-2 md:text-[13px] ${
-                  isActive ? 'text-accent-ink' : 'text-text-3'
+                  isActive ? 'text-accent-ink' : 'text-text-2'
                 }`
               }
             >

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useActiveWorkout } from '@/stores/activeWorkout';
 import { remainingMs, useRestTimer } from '@/stores/restTimer';
@@ -11,6 +12,12 @@ export function MiniWorkoutBar() {
   const timer = useRestTimer((s) => s.timer);
   const now = useNow(1000, Boolean(workout));
   const navigate = useNavigate();
+  const visible = Boolean(workout);
+  // Let scrolling pages reserve room for the bar.
+  useEffect(() => {
+    document.documentElement.style.setProperty('--mini-h', visible ? '64px' : '0px');
+    return () => document.documentElement.style.setProperty('--mini-h', '0px');
+  }, [visible]);
   if (!workout) return null;
   const rest = timer && !timer.dismissed ? remainingMs(timer, now) : 0;
 

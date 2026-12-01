@@ -91,7 +91,7 @@ export default function ExerciseDetail() {
               </div>
             ))
           ) : (
-            <div className="px-4 py-3 text-[15px] text-text-3">No sets logged yet</div>
+            <div className="px-4 py-3 text-[15px] text-text-2">No sets logged yet</div>
           )}
         </ListSection>
 

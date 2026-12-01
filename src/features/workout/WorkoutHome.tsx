@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { Routine } from '@/domain/types';
 import { lastDoneByRoutine, nextRoutine } from '@/domain/routines';
@@ -12,17 +12,17 @@ import { Page } from '@/ui/Page';
 import { EmptyState } from '@/ui/EmptyState';
 import { Button } from '@/ui/Button';
 import { BarButton } from '@/ui/Sheet';
-import { SortableList } from '@/ui/SortableList';
 import { Icon } from '@/ui/icons';
 import { toast } from '@/ui/toast';
 import { useNow } from '@/lib/useNow';
-import { RoutineEditor } from '@/features/routines/RoutineEditor';
+import { RoutineEditor } from '@/features/routines/LazyRoutineEditor';
+
+const RoutineReorderList = lazy(() => import('@/features/routines/RoutineReorderList'));
 import { startWorkout } from './startWorkout';
 import { BackupReminder } from './BackupReminder';
 
 export default function WorkoutHome() {
   const routines = useRoutines((s) => s.items);
-  const reorder = useRoutines((s) => s.reorder);
   const workouts = useWorkouts((s) => s.items);
   const active = useActiveWorkout((s) => s.workout);
   const navigate = useNavigate();
@@ -82,17 +82,9 @@ export default function WorkoutHome() {
               </Button>
             </div>
             {reordering ? (
-              <SortableList
-                items={routines}
-                onReorder={(list) => reorder(list.map((r) => r.id))}
-                className="flex flex-col gap-2"
-                renderItem={(r, handle) => (
-                  <div className="flex items-center rounded-[var(--radius-card)] bg-surface pr-4">
-                    {handle}
-                    <span className="flex-1 truncate py-3.5 text-[17px] font-semibold">{r.name}</span>
-                  </div>
-                )}
-              />
+              <Suspense fallback={null}>
+                <RoutineReorderList routines={routines} />
+              </Suspense>
             ) : (
               <div className="grid gap-3 md:grid-cols-2">
                 {routines.map((r) => (
@@ -198,7 +190,7 @@ function RoutineCard({
         <p className="mt-1 line-clamp-2 text-[14px] text-text-2">{names || 'No exercises yet'}</p>
       </button>
       <div className="flex items-center justify-between gap-2 px-4 pb-3">
-        <span className="text-[13px] text-text-3">{lastDone ? relativeDay(lastDone) : 'Never done'}</span>
+        <span className="text-[13px] text-text-2">{lastDone ? relativeDay(lastDone) : 'Never done'}</span>
         <Button size="sm" variant="tinted" icon="play" onClick={onStart} disabled={!routine.exercises.length}>
           Start
         </Button>

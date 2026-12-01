@@ -68,7 +68,7 @@ function SortableItem({ id, children }: { id: string; children: (handle: ReactNo
       type="button"
       ref={setActivatorNodeRef}
       aria-label="Drag to reorder"
-      className="grid size-11 shrink-0 cursor-grab touch-none place-items-center text-text-3 active:cursor-grabbing"
+      className="grid size-11 shrink-0 cursor-grab touch-none place-items-center text-text-2 active:cursor-grabbing"
       {...attributes}
       {...listeners}
     >

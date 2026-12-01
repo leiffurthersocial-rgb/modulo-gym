@@ -10,7 +10,7 @@ import { Button } from '@/ui/Button';
 import { Icon, type IconName } from '@/ui/icons';
 import { ListSection } from '@/ui/List';
 import { SwitchRow } from '@/ui/Controls';
-import { RoutineEditor } from '@/features/routines/RoutineEditor';
+import { RoutineEditor } from '@/features/routines/LazyRoutineEditor';
 
 const REST_PRESETS = [60, 90, 120, 180];
 
@@ -34,7 +34,7 @@ export function Onboarding() {
   return (
     <div className="fixed inset-0 z-40 flex flex-col bg-grouped pt-safe pb-safe px-safe">
       <div className="flex h-12 items-center justify-between px-4">
-        <div className="flex gap-1.5" aria-label={`Step ${step + 1} of 4`}>
+        <div className="flex gap-1.5" role="progressbar" aria-valuemin={1} aria-valuemax={4} aria-valuenow={step + 1} aria-label={`Step ${step + 1} of 4`}>
           {[0, 1, 2, 3].map((i) => (
             <span key={i} className={`h-1.5 rounded-full transition-all duration-300 ${i === step ? 'w-6 bg-accent' : 'w-1.5 bg-surface-3'}`} />
           ))}

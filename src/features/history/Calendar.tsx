@@ -41,7 +41,7 @@ export function Calendar({
           <Icon name="chevronRight" size={22} strokeWidth={2.5} />
         </button>
       </div>
-      <div className="grid grid-cols-7 text-center text-[12px] font-semibold text-text-3" aria-hidden="true">
+      <div className="grid grid-cols-7 text-center text-[12px] font-semibold text-text-2" aria-hidden="true">
         {weekdayLabels.map((l, i) => (
           <span key={i} className="py-1">
             {l}

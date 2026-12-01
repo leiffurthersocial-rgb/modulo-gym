@@ -151,7 +151,7 @@ export default function StatsScreen() {
               </ResponsiveContainer>
             </div>
           ) : (
-            <p className="py-8 text-center text-[15px] text-text-3">No sets logged this week.</p>
+            <p className="py-8 text-center text-[15px] text-text-2">No sets logged this week.</p>
           )}
           <MuscleTable data={muscleData} />
         </Card>
@@ -225,12 +225,12 @@ export default function StatsScreen() {
                   </ResponsiveContainer>
                 </div>
               ) : (
-                <p className="py-8 text-center text-[15px] text-text-3">Log {ex.name} at least twice to see a trend.</p>
+                <p className="py-8 text-center text-[15px] text-text-2">Log {ex.name} at least twice to see a trend.</p>
               )}
               {series.length > 0 && <ExerciseBests series={series} loadBased={loadBased} fmt={(kg) => `${formatNumber(conv(kg), 1)}${unitLabel}`} fmtValue={fmtValue} units={units} isPin={isPin} />}
             </>
           ) : (
-            <p className="py-6 text-center text-[15px] text-text-3">No exercises logged yet.</p>
+            <p className="py-6 text-center text-[15px] text-text-2">No exercises logged yet.</p>
           )}
         </Card>
 
@@ -263,7 +263,7 @@ export default function StatsScreen() {
               })}
             </ul>
           ) : (
-            <p className="py-6 text-center text-[15px] text-text-3">PRs appear after your second session of an exercise.</p>
+            <p className="py-6 text-center text-[15px] text-text-2">PRs appear after your second session of an exercise.</p>
           )}
         </Card>
       </div>

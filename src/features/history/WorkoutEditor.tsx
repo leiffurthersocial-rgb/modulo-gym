@@ -98,7 +98,7 @@ export function WorkoutEditor({ open, onClose, workout }: { open: boolean; onClo
                 <button
                   type="button"
                   aria-label={`Remove ${ex?.name ?? 'exercise'}`}
-                  className="pressable grid size-11 place-items-center text-text-3"
+                  className="pressable grid size-11 place-items-center text-text-2"
                   onClick={() => {
                     const removed = we;
                     setDraft((d) => ({ ...d, exercises: d.exercises.filter((x) => x.id !== we.id) }));
@@ -136,7 +136,7 @@ export function WorkoutEditor({ open, onClose, workout }: { open: boolean; onClo
                   <button
                     type="button"
                     aria-label={`Delete set ${si + 1}`}
-                    className="pressable grid size-11 shrink-0 place-items-center text-text-3"
+                    className="pressable grid size-11 shrink-0 place-items-center text-text-2"
                     onClick={() => mapEx(we.id, (x) => ({ ...x, sets: x.sets.filter((y) => y.id !== s.id) }))}
                   >
                     <Icon name="x" size={18} strokeWidth={2.5} />

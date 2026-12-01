@@ -163,7 +163,7 @@ export function RoutineEditor({
                     type="button"
                     aria-label={`Remove ${ex?.name ?? 'exercise'}`}
                     onClick={() => removeExercise(re.id)}
-                    className="pressable grid size-11 place-items-center text-text-3"
+                    className="pressable grid size-11 place-items-center text-text-2"
                   >
                     <Icon name="x" size={20} strokeWidth={2.4} />
                   </button>
@@ -180,7 +180,7 @@ export function RoutineEditor({
                         options={REP_OPTIONS}
                         onChange={(repMin) => patchExercise(re.id, { repMin, repMax: Math.max(repMin, re.repMax) })}
                       />
-                      <span className="text-text-3">–</span>
+                      <span className="text-text-2">–</span>
                       <PillSelect
                         label="Maximum reps"
                         value={re.repMax}

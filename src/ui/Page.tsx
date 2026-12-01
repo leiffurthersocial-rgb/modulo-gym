@@ -75,7 +75,7 @@ export function Page({
           <div
             style={{
               paddingBottom: withTabBar
-                ? 'calc(env(safe-area-inset-bottom) + var(--tabbar-h) + 28px)'
+                ? 'calc(env(safe-area-inset-bottom) + var(--tabbar-h) + var(--mini-h, 0px) + 28px)'
                 : 'calc(env(safe-area-inset-bottom) + 28px)',
             }}
           >

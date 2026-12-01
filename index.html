@@ -52,6 +52,12 @@
           var theme = raw ? (JSON.parse(raw).state || JSON.parse(raw)).theme : 'dark';
           if (theme === 'system') theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
           document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+          // iOS reads the status-bar style at launch: translucent (white text) for dark,
+          // default (dark text on a light bar) for light.
+          if (theme === 'light') {
+            document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').setAttribute('content', 'default');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#F2F2F7');
+          }
         } catch (e) {}
       })();
     </script>

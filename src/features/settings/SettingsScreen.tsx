@@ -110,7 +110,7 @@ export default function SettingsScreen() {
           <ListRow title="Plate calculator" icon="dumbbell" chevron onClick={() => setPlates(true)} />
         </ListSection>
 
-        <ListSection header="Appearance">
+        <ListSection header="Appearance" footer="On iPhone and iPad the status bar picks up a theme change the next time you open the app.">
           <div className="p-3">
             <SegmentedControl<Theme>
               label="Theme"
@@ -155,7 +155,7 @@ export default function SettingsScreen() {
             }}
           />
         </ListSection>
-        <p className="pb-4 text-center text-[13px] text-text-3">
+        <p className="pb-4 text-center text-[13px] text-text-2">
           Modulo Gym · Your data stays on this device
         </p>
       </div>

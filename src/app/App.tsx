@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { TabBar } from './TabBar';
 import { UpdatePrompt } from './UpdatePrompt';
@@ -9,19 +9,42 @@ import { useMeta } from '@/stores/meta';
 import { useSettings } from '@/stores/settings';
 import { useApplyTheme } from '@/lib/theme';
 import WorkoutHome from '@/features/workout/WorkoutHome';
-import LiveWorkout from '@/features/workout/live/LiveWorkout';
 import { RestTimerController } from '@/features/workout/RestTimerController';
-import HistoryScreen from '@/features/history/HistoryScreen';
-import WorkoutDetail from '@/features/history/WorkoutDetail';
-import ExercisesScreen from '@/features/exercises/ExercisesScreen';
-import ExerciseDetail from '@/features/exercises/ExerciseDetail';
 
-const StatsScreen = lazy(() => import('@/features/stats/StatsScreen'));
-const SettingsScreen = lazy(() => import('@/features/settings/SettingsScreen'));
+// Route chunks. All are precached by the service worker, and prefetched on idle
+// after the first paint so switching tabs never waits on the network.
+const loaders = {
+  live: () => import('@/features/workout/live/LiveWorkout'),
+  history: () => import('@/features/history/HistoryScreen'),
+  workoutDetail: () => import('@/features/history/WorkoutDetail'),
+  exercises: () => import('@/features/exercises/ExercisesScreen'),
+  exerciseDetail: () => import('@/features/exercises/ExerciseDetail'),
+  stats: () => import('@/features/stats/StatsScreen'),
+  settings: () => import('@/features/settings/SettingsScreen'),
+};
+const LiveWorkout = lazy(loaders.live);
+const HistoryScreen = lazy(loaders.history);
+const WorkoutDetail = lazy(loaders.workoutDetail);
+const ExercisesScreen = lazy(loaders.exercises);
+const ExerciseDetail = lazy(loaders.exerciseDetail);
+const StatsScreen = lazy(loaders.stats);
+const SettingsScreen = lazy(loaders.settings);
+
+function usePrefetchRoutes() {
+  useEffect(() => {
+    // Small route chunks only; Stats (charts) loads on demand. Wait until the
+    // app has settled so prefetching never competes with first interaction.
+    const { stats: _stats, ...rest } = loaders;
+    void _stats;
+    const h = window.setTimeout(() => Object.values(rest).forEach((load) => void load()), 3500);
+    return () => window.clearTimeout(h);
+  }, []);
+}
 
 export function App() {
   const onboarded = useMeta((s) => s.meta.onboarded);
   useApplyTheme(useSettings((s) => s.settings.theme));
+  usePrefetchRoutes();
   const { pathname } = useLocation();
   const live = pathname.startsWith('/live');
 
