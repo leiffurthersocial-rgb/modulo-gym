@@ -87,3 +87,22 @@ export function bindRepository(repo: Repository) {
 export function isStorageFull(e: unknown): e is StorageFullError {
   return e instanceof StorageFullError;
 }
+
+/** Everything currently in memory, as a snapshot (used for export). */
+export function currentSnapshot(): DataSnapshot {
+  return {
+    meta: useMeta.getState().meta,
+    settings: useSettings.getState().settings,
+    exercises: useExercises.getState().items,
+    routines: useRoutines.getState().items,
+    workouts: useWorkouts.getState().items,
+    activeWorkout: useActiveWorkout.getState().workout,
+    restTimer: useRestTimer.getState().timer,
+  };
+}
+
+/** Replace all data (import) and refresh the stores without double-writing. */
+export async function replaceAllData(repo: Repository, snapshot: DataSnapshot) {
+  await repo.replaceAll(snapshot);
+  hydrateStores(snapshot);
+}

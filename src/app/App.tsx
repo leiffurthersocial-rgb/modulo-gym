@@ -3,6 +3,10 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { TabBar } from './TabBar';
 import { UpdatePrompt } from './UpdatePrompt';
 import { Toaster } from '@/ui/Toaster';
+import { Onboarding } from './Onboarding';
+import { useMeta } from '@/stores/meta';
+import { useSettings } from '@/stores/settings';
+import { useApplyTheme } from '@/lib/theme';
 import WorkoutHome from '@/features/workout/WorkoutHome';
 import HistoryScreen from '@/features/history/HistoryScreen';
 import ExercisesScreen from '@/features/exercises/ExercisesScreen';
@@ -12,6 +16,8 @@ const StatsScreen = lazy(() => import('@/features/stats/StatsScreen'));
 const SettingsScreen = lazy(() => import('@/features/settings/SettingsScreen'));
 
 export function App() {
+  const onboarded = useMeta((s) => s.meta.onboarded);
+  useApplyTheme(useSettings((s) => s.settings.theme));
   return (
     <div className="relative h-full overflow-hidden bg-grouped">
       <main className="h-full">
@@ -29,6 +35,7 @@ export function App() {
         </Suspense>
       </main>
       <TabBar />
+      {!onboarded && <Onboarding />}
       <Toaster />
       <UpdatePrompt />
     </div>
