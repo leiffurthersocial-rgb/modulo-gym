@@ -159,7 +159,9 @@ export function DataSection() {
                     </dd>
                   </>
                 )}
-                <dt className="text-text-2">Routines</dt>
+                <dt className="text-text-2">Programs</dt>
+                <dd className="text-right tabular">{preview.info.programs}</dd>
+                <dt className="text-text-2">Sessions</dt>
                 <dd className="text-right tabular">{preview.info.routines}</dd>
                 <dt className="text-text-2">Weigh-ins</dt>
                 <dd className="text-right tabular">{preview.info.bodyweightEntries}</dd>

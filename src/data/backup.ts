@@ -4,6 +4,7 @@ import { CURRENT_SCHEMA_VERSION, migrateSnapshot, MIGRATIONS, type Migration, ty
 import {
   normalizeBodyweight,
   normalizeExercise,
+  normalizeProgram,
   normalizeList,
   normalizeMeta,
   normalizeRestTimer,
@@ -44,6 +45,7 @@ export interface BackupPreview {
   lastWorkoutAt?: number;
   hasActiveWorkout: boolean;
   bodyweightEntries: number;
+  programs: number;
 }
 
 export type ParseResult = { ok: true; snapshot: DataSnapshot; preview: BackupPreview } | { ok: false; error: string };
@@ -100,6 +102,7 @@ export function parseBackup(
       activeWorkout: d.activeWorkout ?? null,
       restTimer: d.restTimer ?? null,
       bodyweight: d.bodyweight,
+      programs: d.programs,
     };
     raw = migrateSnapshot(input, version, migrations, target).snapshot;
   } catch (e) {
@@ -119,6 +122,7 @@ export function parseBackup(
     activeWorkout: normalizeWorkout(raw.activeWorkout),
     restTimer: normalizeRestTimer(raw.restTimer),
     bodyweight: normalizeList(raw.bodyweight, normalizeBodyweight).sort((a, b) => b.date - a.date),
+    programs: normalizeList(raw.programs, normalizeProgram).sort((a, b) => a.order - b.order),
   };
   snapshot.meta.schemaVersion = target;
 
@@ -138,6 +142,7 @@ export function parseBackup(
       lastWorkoutAt: times.length ? Math.max(...times) : undefined,
       hasActiveWorkout: snapshot.activeWorkout !== null,
       bodyweightEntries: snapshot.bodyweight.length,
+      programs: snapshot.programs.length,
     },
   };
 }

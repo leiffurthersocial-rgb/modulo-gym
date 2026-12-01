@@ -11,6 +11,7 @@ import { Icon, type IconName } from '@/ui/icons';
 import { ListSection } from '@/ui/List';
 import { SwitchRow } from '@/ui/Controls';
 import { RoutineEditor } from '@/features/routines/LazyRoutineEditor';
+import { createProgram } from '@/features/programs/programActions';
 
 const REST_PRESETS = [60, 90, 120, 150, 180];
 
@@ -26,9 +27,17 @@ export function Onboarding() {
 
   const finish = () => updateMeta({ onboarded: true });
 
+  const [ownProgramId, setOwnProgramId] = useState<string | undefined>();
+
   const createStarters = () => {
-    for (const r of starterRoutines()) addRoutine({ name: r.name, notes: '', exercises: r.exercises, inRotation: true });
+    const program = createProgram('Full Body A/B', 'Two full-body sessions to alternate.', true);
+    for (const r of starterRoutines()) addRoutine({ name: r.name, notes: '', exercises: r.exercises, inRotation: true, programId: program.id });
     finish();
+  };
+
+  const buildOwn = () => {
+    setOwnProgramId((id) => id ?? createProgram('My Program', '', true).id);
+    setBuilding(true);
   };
 
   return (
@@ -129,18 +138,18 @@ export function Onboarding() {
 
         {step === 3 && (
           <>
-            <h1 className="text-[30px] leading-tight font-bold tracking-tight">Your first routine</h1>
+            <h1 className="text-[30px] leading-tight font-bold tracking-tight">Your first program</h1>
             <p className="mt-2 text-[17px] text-text-2">
-              Routines are the sessions you repeat. “Start next” picks whichever you did least recently.
+              A program holds the sessions you rotate through. “Start next” picks whichever session you did least recently.
             </p>
             <div className="mt-8 flex flex-col gap-3">
               <ChoiceCard
                 icon="sparkle"
-                title="Create Session A & B for me"
+                title="Create a Full Body A/B program"
                 text="Two full-body sessions to alternate. Edit them any time."
                 onClick={createStarters}
               />
-              <ChoiceCard icon="pencil" title="Build my own" text="Pick exercises, sets, rep ranges and rest." onClick={() => setBuilding(true)} />
+              <ChoiceCard icon="pencil" title="Build my own" text="Start a program and add your first session." onClick={buildOwn} />
             </div>
           </>
         )}
@@ -161,6 +170,7 @@ export function Onboarding() {
       <RoutineEditor
         open={building}
         onClose={() => setBuilding(false)}
+        defaultProgramId={ownProgramId}
         onSaved={() => {
           setBuilding(false);
           finish();

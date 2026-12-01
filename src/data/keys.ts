@@ -13,6 +13,7 @@ export const KEYS = {
   activeWorkout: `${NS}activeWorkout`,
   restTimer: `${NS}restTimer`,
   bodyweight: `${NS}bodyweight`,
+  programs: `${NS}programs`,
 } as const;
 
 export type StoreKey = keyof typeof KEYS;

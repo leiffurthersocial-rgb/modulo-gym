@@ -1,6 +1,7 @@
 import { DEFAULT_SETTINGS } from '@/domain/defaults';
 import {
   type BodyweightEntry,
+  type Program,
   EQUIPMENT,
   MUSCLES,
   TRACKING_TYPES,
@@ -88,6 +89,7 @@ export function normalizeRoutine(v: unknown): Routine | null {
     notes: str(v.notes),
     order: numOr(v.order, 0),
     inRotation: bool(v.inRotation, true),
+    programId: typeof v.programId === 'string' && v.programId ? v.programId : undefined,
     exercises: compact(arr(v.exercises).map(normalizeRoutineExercise)),
     createdAt: numOr(v.createdAt, now),
     updatedAt: numOr(v.updatedAt, now),
@@ -131,12 +133,26 @@ export function normalizeWorkout(v: unknown): Workout | null {
   return {
     id: v.id,
     routineId: typeof v.routineId === 'string' ? v.routineId : undefined,
+    programId: typeof v.programId === 'string' ? v.programId : undefined,
     name: str(v.name, 'Workout'),
     startedAt,
     endedAt: num(v.endedAt),
     notes: str(v.notes),
     exercises: compact(arr(v.exercises).map(normalizeWorkoutExercise)),
     updatedAt: numOr(v.updatedAt, startedAt),
+  };
+}
+
+export function normalizeProgram(v: unknown): Program | null {
+  if (!isRec(v) || typeof v.id !== 'string' || !v.id) return null;
+  const now = Date.now();
+  return {
+    id: v.id,
+    name: str(v.name, 'Program'),
+    notes: str(v.notes),
+    order: numOr(v.order, 0),
+    createdAt: numOr(v.createdAt, now),
+    updatedAt: numOr(v.updatedAt, now),
   };
 }
 
@@ -199,6 +215,7 @@ export function normalizeSettings(v: unknown): Settings {
     keepAwake: bool(s.keepAwake, d.keepAwake),
     weekStartsOn: s.weekStartsOn === 0 ? 0 : 1,
     showRir: bool(s.showRir, d.showRir),
+    activeProgramId: typeof s.activeProgramId === 'string' && s.activeProgramId ? s.activeProgramId : undefined,
     progressionHints: bool(s.progressionHints, d.progressionHints),
   };
 }

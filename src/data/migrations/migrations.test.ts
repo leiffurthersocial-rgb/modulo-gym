@@ -141,9 +141,28 @@ describe('real migration v1 → v2 (bodyweight log)', () => {
 
     const res = await new LocalStorageRepository(d).load();
     expect(res.migratedFrom).toBe(1);
-    expect(res.snapshot.meta.schemaVersion).toBe(2);
+    expect(res.snapshot.meta.schemaVersion).toBe(CURRENT_SCHEMA_VERSION);
     expect(res.snapshot.bodyweight).toEqual([]);
     expect(res.snapshot.workouts[0].exercises[0].sets[0]).toMatchObject({ weight: 80, reps: 8 });
     expect(d.get(`${PRE_MIGRATION_PREFIX}1`)).not.toBeNull();
+  });
+});
+
+describe('real migration v2 → v3 (programs)', () => {
+  const routine = (id: string) => ({ id, name: id, notes: '', order: 0, inRotation: true, exercises: [], createdAt: 1, updatedAt: 1 });
+
+  it('puts existing routines into "My Program" and activates it', () => {
+    const v2 = { meta: { schemaVersion: 2 }, routines: [routine('A'), routine('B')], settings: { units: 'lb' } };
+    const { snapshot } = migrateSnapshot(v2, 2);
+    const programs = snapshot.programs as { id: string; name: string }[];
+    expect(programs).toHaveLength(1);
+    expect(programs[0].name).toBe('My Program');
+    expect((snapshot.routines as { programId: string }[]).every((r) => r.programId === programs[0].id)).toBe(true);
+    expect(snapshot.settings).toMatchObject({ units: 'lb', activeProgramId: programs[0].id });
+  });
+
+  it('creates nothing for an install without routines', () => {
+    const { snapshot } = migrateSnapshot({ meta: { schemaVersion: 2 }, routines: [] }, 2);
+    expect(snapshot.programs).toEqual([]);
   });
 });

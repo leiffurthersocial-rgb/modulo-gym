@@ -4,6 +4,7 @@ import { format, isSameDay } from 'date-fns';
 import { useWorkouts } from '@/stores/workouts';
 import { useExercises } from '@/stores/exercises';
 import { useSettings } from '@/stores/settings';
+import { usePrograms } from '@/stores/programs';
 import { Page } from '@/ui/Page';
 import { EmptyState } from '@/ui/EmptyState';
 import { Button } from '@/ui/Button';
@@ -16,6 +17,7 @@ export default function HistoryScreen() {
   const byId = useExercises((s) => s.byId);
   const { units, weekStartsOn } = useSettings((s) => s.settings);
   const { byWorkout } = usePrIndex();
+  const programs = usePrograms((s) => s.items);
   const navigate = useNavigate();
   const [month, setMonth] = useState(() => new Date(workouts[0]?.startedAt ?? Date.now()));
   const [selected, setSelected] = useState<Date | null>(null);
@@ -76,6 +78,7 @@ export default function HistoryScreen() {
                     byId={byId}
                     units={units}
                     prCount={byWorkout.get(w.id)?.length ?? 0}
+                    programName={programs.find((p) => p.id === w.programId)?.name}
                     onClick={() => navigate(`/history/${w.id}`)}
                   />
                 ))}

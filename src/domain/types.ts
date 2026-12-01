@@ -73,6 +73,16 @@ export interface RoutineExercise {
   notes?: string;
 }
 
+/** A training program: a named group of sessions (routines), e.g. "Upper/Lower 4-day". */
+export interface Program {
+  id: ID;
+  name: string;
+  notes: string;
+  order: number;
+  createdAt: number;
+  updatedAt: number;
+}
+
 export interface Routine {
   id: ID;
   name: string;
@@ -80,6 +90,8 @@ export interface Routine {
   order: number;
   /** Included in the "Start next" rotation (e.g. Session A / Session B). */
   inRotation: boolean;
+  /** The program this session belongs to (undefined = no program). */
+  programId?: ID;
   exercises: RoutineExercise[];
   createdAt: number;
   updatedAt: number;
@@ -113,6 +125,8 @@ export interface WorkoutExercise {
 export interface Workout {
   id: ID;
   routineId?: ID;
+  /** Program of the session at the time it was done. */
+  programId?: ID;
   name: string;
   startedAt: number;
   endedAt?: number;
@@ -150,6 +164,8 @@ export interface Settings {
   /** 0 = Sunday, 1 = Monday */
   weekStartsOn: 0 | 1;
   showRir: boolean;
+  /** Program whose sessions "Start next" rotates through. */
+  activeProgramId?: ID;
   progressionHints: boolean;
 }
 
@@ -185,4 +201,5 @@ export interface DataSnapshot {
   activeWorkout: Workout | null;
   restTimer: RestTimer | null;
   bodyweight: BodyweightEntry[];
+  programs: Program[];
 }

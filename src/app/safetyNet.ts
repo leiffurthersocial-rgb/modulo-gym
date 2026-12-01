@@ -8,6 +8,7 @@ import { useRoutines } from '@/stores/routines';
 import { useWorkouts } from '@/stores/workouts';
 import { useBodyweight } from '@/stores/bodyweight';
 import { useActiveWorkout } from '@/stores/activeWorkout';
+import { usePrograms } from '@/stores/programs';
 
 const MIRROR_DEBOUNCE_MS = 1200;
 const DAILY_MS = 20 * 60 * 60 * 1000;
@@ -32,7 +33,7 @@ export function installSafetyNet() {
     window.clearTimeout(timer);
     timer = window.setTimeout(flushMirror, MIRROR_DEBOUNCE_MS);
   };
-  for (const store of [useSettings, useExercises, useRoutines, useWorkouts, useBodyweight, useActiveWorkout] as const) {
+  for (const store of [useSettings, useExercises, useRoutines, useWorkouts, useBodyweight, useActiveWorkout, usePrograms] as const) {
     (store as { subscribe: (cb: () => void) => () => void }).subscribe(schedule);
   }
   // Save right away when the app is backgrounded (iOS may kill it afterwards).

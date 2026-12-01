@@ -21,6 +21,8 @@ const loaders = {
   exerciseDetail: () => import('@/features/exercises/ExerciseDetail'),
   stats: () => import('@/features/stats/StatsScreen'),
   bodyweight: () => import('@/features/bodyweight/BodyweightScreen'),
+  programs: () => import('@/features/programs/ProgramsScreen'),
+  programDetail: () => import('@/features/programs/ProgramDetail'),
   settings: () => import('@/features/settings/SettingsScreen'),
 };
 const LiveWorkout = lazy(loaders.live);
@@ -30,6 +32,8 @@ const ExercisesScreen = lazy(loaders.exercises);
 const ExerciseDetail = lazy(loaders.exerciseDetail);
 const StatsScreen = lazy(loaders.stats);
 const BodyweightScreen = lazy(loaders.bodyweight);
+const ProgramsScreen = lazy(loaders.programs);
+const ProgramDetail = lazy(loaders.programDetail);
 const SettingsScreen = lazy(loaders.settings);
 
 function usePrefetchRoutes() {
@@ -58,6 +62,8 @@ export function App() {
           <Routes>
             <Route path="/" element={<Navigate to="/workout" replace />} />
             <Route path="/workout" element={<WorkoutHome />} />
+            <Route path="/workout/programs" element={<ProgramsScreen />} />
+            <Route path="/workout/programs/:id" element={<ProgramDetail />} />
             <Route path="/live" element={<LiveWorkout />} />
             <Route path="/history" element={<HistoryScreen />} />
             <Route path="/history/:id" element={<WorkoutDetail />} />

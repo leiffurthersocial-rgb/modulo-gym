@@ -33,6 +33,7 @@ const snap = (workouts: number): DataSnapshot => ({
   activeWorkout: null,
   restTimer: null,
   bodyweight: [],
+  programs: [],
 });
 
 describe('safety net (IndexedDB)', () => {

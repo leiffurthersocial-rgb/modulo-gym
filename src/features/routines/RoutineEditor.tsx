@@ -8,7 +8,8 @@ import { useRoutines } from '@/stores/routines';
 import { useSettings } from '@/stores/settings';
 import { BarButton, Sheet } from '@/ui/Sheet';
 import { ListRow, ListSection } from '@/ui/List';
-import { SwitchRow, TextRow } from '@/ui/Controls';
+import { SelectRow, SwitchRow, TextRow } from '@/ui/Controls';
+import { usePrograms } from '@/stores/programs';
 import { Button } from '@/ui/Button';
 import { Stepper } from '@/ui/Stepper';
 import { PillSelect } from '@/ui/PillSelect';
@@ -21,6 +22,7 @@ interface Draft {
   name: string;
   notes: string;
   inRotation: boolean;
+  programId?: string;
   exercises: RoutineExercise[];
 }
 
@@ -32,13 +34,17 @@ export function RoutineEditor({
   onClose,
   routine,
   onSaved,
+  defaultProgramId,
 }: {
   open: boolean;
   onClose: () => void;
   /** Undefined → create a new routine. */
   routine?: Routine;
   onSaved?: (r: Routine) => void;
+  /** Program for a new session (defaults to the active program). */
+  defaultProgramId?: string;
 }) {
+  const programs = usePrograms((s) => s.items);
   const add = useRoutines((s) => s.add);
   const update = useRoutines((s) => s.update);
   const remove = useRoutines((s) => s.remove);
@@ -53,10 +59,16 @@ export function RoutineEditor({
     if (!open) return;
     setDraft(
       routine
-        ? { name: routine.name, notes: routine.notes, inRotation: routine.inRotation, exercises: routine.exercises }
-        : { name: `Session ${String.fromCharCode(65 + Math.min(count, 25))}`, notes: '', inRotation: true, exercises: [] },
+        ? { name: routine.name, notes: routine.notes, inRotation: routine.inRotation, exercises: routine.exercises, programId: routine.programId }
+        : {
+            name: `Session ${String.fromCharCode(65 + Math.min(count, 25))}`,
+            notes: '',
+            inRotation: true,
+            exercises: [],
+            programId: defaultProgramId ?? settings.activeProgramId,
+          },
     );
-  }, [open, routine, count]);
+  }, [open, routine, count, defaultProgramId]);
 
   const name = draft.name.trim();
   const dirty = useMemo(() => {
@@ -65,6 +77,7 @@ export function RoutineEditor({
       draft.name !== routine.name ||
       draft.notes !== routine.notes ||
       draft.inRotation !== routine.inRotation ||
+      draft.programId !== routine.programId ||
       draft.exercises !== routine.exercises
     );
   }, [draft, routine, name]);
@@ -111,7 +124,7 @@ export function RoutineEditor({
       open={open}
       onClose={onClose}
       dismissible={!dirty}
-      title={routine ? 'Edit Routine' : 'New Routine'}
+      title={routine ? 'Edit Session' : 'New Session'}
       trailing={
         <BarButton onClick={save} disabled={!name}>
           Save
@@ -121,16 +134,24 @@ export function RoutineEditor({
       <div className="pt-4">
         <ListSection>
           <TextRow
-            label="Routine name"
+            label="Session name"
             value={draft.name}
             onChange={(e) => setDraft((d) => ({ ...d, name: e.target.value }))}
             autoCapitalize="words"
             enterKeyHint="done"
             maxLength={60}
           />
+          {programs.length > 0 && (
+            <SelectRow
+              title="Program"
+              value={draft.programId ?? ''}
+              options={[...programs.map((p) => ({ value: p.id, label: p.name })), { value: '', label: 'No program' }]}
+              onChange={(v) => setDraft((d) => ({ ...d, programId: v || undefined }))}
+            />
+          )}
           <SwitchRow
             title="Include in “Start next”"
-            subtitle="Rotates with your other routines"
+            subtitle="Rotates with the other sessions in its program"
             checked={draft.inRotation}
             onChange={(inRotation) => setDraft((d) => ({ ...d, inRotation }))}
           />
@@ -231,7 +252,7 @@ export function RoutineEditor({
 
         {routine && (
           <ListSection>
-            <ListRow title="Delete routine" destructive onClick={deleteRoutine} />
+            <ListRow title="Delete session" destructive onClick={deleteRoutine} />
           </ListSection>
         )}
       </div>

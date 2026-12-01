@@ -30,9 +30,27 @@ export const MIGRATIONS: Migration[] = [
     description: 'Add the bodyweight log',
     up: (s) => ({ ...s, bodyweight: Array.isArray(s.bodyweight) ? s.bodyweight : [] }),
   },
+  {
+    to: 3,
+    description: 'Add programs: put existing routines into "My Program" and make it active',
+    up: (s) => {
+      const routines = Array.isArray(s.routines) ? (s.routines as Record<string, unknown>[]) : [];
+      const existing = Array.isArray(s.programs) ? s.programs : [];
+      if (!routines.length || existing.length) return { ...s, programs: existing };
+      const now = Date.now();
+      const id = 'program-default';
+      const settings = typeof s.settings === 'object' && s.settings !== null ? (s.settings as Record<string, unknown>) : {};
+      return {
+        ...s,
+        programs: [{ id, name: 'My Program', notes: '', order: 0, createdAt: now, updatedAt: now }],
+        routines: routines.map((r) => ({ ...r, programId: r.programId ?? id })),
+        settings: { ...settings, activeProgramId: settings.activeProgramId ?? id },
+      };
+    },
+  },
 ];
 
-export const CURRENT_SCHEMA_VERSION = 2;
+export const CURRENT_SCHEMA_VERSION = 3;
 
 export class NewerSchemaError extends Error {
   constructor(

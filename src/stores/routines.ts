@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import type { ID, Routine } from '@/domain/types';
 import { newId } from '@/lib/id';
 
-export type RoutineDraft = Pick<Routine, 'name' | 'notes' | 'exercises' | 'inRotation'>;
+export type RoutineDraft = Pick<Routine, 'name' | 'notes' | 'exercises' | 'inRotation'> & { programId?: Routine['programId'] };
 
 interface RoutinesState {
   items: Routine[];

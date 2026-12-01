@@ -75,6 +75,7 @@ export function buildWorkout(
   return {
     id: newId(),
     routineId: routine?.id,
+    programId: routine?.programId,
     name: routine?.name ?? defaultWorkoutName(now),
     startedAt: now,
     notes: '',

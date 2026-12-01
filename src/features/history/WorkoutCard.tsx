@@ -19,7 +19,7 @@ export function workoutStats(w: Workout, byId: Record<ID, Exercise>) {
   return { sets, volume, durationSec };
 }
 
-export function WorkoutCard({ w, byId, units, prCount, onClick }: { w: Workout; byId: Record<ID, Exercise>; units: Units; prCount: number; onClick: () => void }) {
+export function WorkoutCard({ w, byId, units, prCount, onClick, programName }: { w: Workout; byId: Record<ID, Exercise>; units: Units; prCount: number; onClick: () => void; programName?: string }) {
   const st = workoutStats(w, byId);
   const stats = [
     { label: 'Time', value: formatDurationWords(st.durationSec) },
@@ -34,7 +34,10 @@ export function WorkoutCard({ w, byId, units, prCount, onClick }: { w: Workout; 
         </span>
         <div className="min-w-0 flex-1">
           <div className="truncate text-[18px] leading-tight font-bold tracking-tight">{w.name}</div>
-          <div className="text-[13px] text-text-2">{format(w.startedAt, "EEEE d MMM 'at' HH:mm")}</div>
+          <div className="truncate text-[13px] text-text-2">
+            {format(w.startedAt, "EEEE d MMM 'at' HH:mm")}
+            {programName ? ` · ${programName}` : ''}
+          </div>
         </div>
         <Icon name="chevronRight" size={16} strokeWidth={2.5} className="shrink-0 text-text-3" />
       </div>

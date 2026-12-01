@@ -16,8 +16,9 @@ export function lastDoneByRoutine(workouts: Workout[]): Map<ID, number> {
  * "Start next": the rotation routine done least recently. Never-done routines
  * come first (in list order); ties keep list order.
  */
-export function nextRoutine(routines: Routine[], workouts: Workout[]): Routine | undefined {
-  const candidates = routines.filter((r) => r.inRotation && r.exercises.length > 0);
+export function nextRoutine(routines: Routine[], workouts: Workout[], activeProgramId?: ID): Routine | undefined {
+  const inScope = activeProgramId ? routines.filter((r) => r.programId === activeProgramId) : routines;
+  const candidates = inScope.filter((r) => r.inRotation && r.exercises.length > 0);
   if (!candidates.length) return undefined;
   const last = lastDoneByRoutine(workouts);
   return [...candidates].sort((a, b) => {
