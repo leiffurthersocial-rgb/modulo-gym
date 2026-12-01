@@ -5,7 +5,6 @@ import { useMeta } from '@/stores/meta';
 import { requestPersistentStorage } from '@/lib/persist';
 import { useToasts } from '@/ui/toast';
 import { installAudioUnlock } from '@/lib/audio';
-import { initSync } from '@/sync/controller';
 
 /** Loads (and migrates) all data, hydrates stores and wires write-through persistence. */
 export async function bootstrap(): Promise<LoadResult> {
@@ -13,7 +12,6 @@ export async function bootstrap(): Promise<LoadResult> {
   hydrateStores(result.snapshot);
   bindRepository(repository);
   installAudioUnlock();
-  initSync();
 
   onPersistError((e) => {
     console.error(e);

@@ -12,7 +12,6 @@ import { Button } from '@/ui/Button';
 import { Icon } from '@/ui/icons';
 import { toast } from '@/ui/toast';
 import { exportBackup } from './backupActions';
-import { syncActions } from '@/sync/controller';
 
 const PERSIST_LABEL = {
   granted: 'Protected',
@@ -65,7 +64,6 @@ export function DataSection() {
     };
     try {
       await replaceAllData(repository, snapshot);
-      syncActions.afterLocalReplace();
       setPreview(null);
       toast(`Imported ${preview.info.workouts} workouts`);
     } catch (e) {

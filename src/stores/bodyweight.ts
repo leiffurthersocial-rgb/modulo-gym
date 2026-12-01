@@ -27,7 +27,7 @@ export const useBodyweight = create<BodyweightState>((set, get) => ({
     set((s) => ({ items: s.items.filter((b) => b.id !== id) }));
     return found;
   },
-  restore: (entry) => set((s) => ({ items: sortDesc([...s.items.filter((b) => b.id !== entry.id), { ...entry, updatedAt: Date.now() }]) })),
+  restore: (entry) => set((s) => ({ items: sortDesc([...s.items.filter((b) => b.id !== entry.id), entry]) })),
 }));
 
 /** Most recent weigh-in on or before `at` (or the earliest one if none before). */

@@ -33,8 +33,7 @@ export const useRoutines = create<RoutinesState>((set, get) => ({
     set((s) => ({ items: s.items.filter((r) => r.id !== id) }));
     return found;
   },
-  restore: (routine) =>
-    set((s) => ({ items: sortByOrder([...s.items.filter((r) => r.id !== routine.id), { ...routine, updatedAt: Date.now() }]) })),
+  restore: (routine) => set((s) => ({ items: sortByOrder([...s.items.filter((r) => r.id !== routine.id), routine]) })),
   reorder: (orderedIds) =>
     set((s) => {
       const pos = new Map(orderedIds.map((id, i) => [id, i]));
@@ -42,7 +41,7 @@ export const useRoutines = create<RoutinesState>((set, get) => ({
         items: sortByOrder(
           s.items.map((r) => {
             const order = pos.get(r.id);
-            return order === undefined || order === r.order ? r : { ...r, order, updatedAt: Date.now() };
+            return order === undefined || order === r.order ? r : { ...r, order };
           }),
         ),
       };
