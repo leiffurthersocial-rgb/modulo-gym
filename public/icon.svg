@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg" cx="30%" cy="20%" r="95%">
+      <stop offset="0" stop-color="#1A1C17"/>
+      <stop offset="1" stop-color="#0B0B0C"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <!-- A "%" (modulo) drawn as a barbell: two plates joined by a bar -->
+  <g fill="none" stroke="#C6F432" stroke-linecap="round">
+    <line x1="318" y1="742" x2="706" y2="282" stroke-width="92"/>
+    <circle cx="340" cy="340" r="112" stroke-width="76"/>
+    <circle cx="684" cy="684" r="112" stroke-width="76"/>
+  </g>
+  <g fill="#C6F432">
+    <circle cx="340" cy="340" r="26"/>
+    <circle cx="684" cy="684" r="26"/>
+  </g>
+</svg>
