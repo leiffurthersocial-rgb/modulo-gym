@@ -53,14 +53,14 @@ export function Page({
           aria-hidden="true"
         />
         <div className="relative mx-auto flex h-11 w-full max-w-3xl items-center gap-2 px-2">
-          <div className="flex min-w-0 flex-1 items-center justify-start">{leading}</div>
+          <div className="flex min-w-0 flex-1 basis-0 items-center justify-start overflow-hidden">{leading}</div>
           <div
-            className={`truncate text-[17px] font-semibold transition-opacity duration-200 ${compact ? 'opacity-100' : 'opacity-0'}`}
+            className={`max-w-[55%] min-w-0 shrink truncate text-[17px] font-semibold transition-opacity duration-200 ${compact ? 'opacity-100' : 'opacity-0'}`}
             aria-hidden={largeTitle ? !compact : undefined}
           >
             {title}
           </div>
-          <div className="flex min-w-0 flex-1 items-center justify-end gap-1">{trailing}</div>
+          <div className="flex min-w-0 flex-1 basis-0 items-center justify-end gap-1">{trailing}</div>
         </div>
       </header>
 

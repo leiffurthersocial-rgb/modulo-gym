@@ -140,6 +140,8 @@ export function DataSection() {
                 )}
                 <dt className="text-text-2">Routines</dt>
                 <dd className="text-right tabular">{preview.info.routines}</dd>
+                <dt className="text-text-2">Weigh-ins</dt>
+                <dd className="text-right tabular">{preview.info.bodyweightEntries}</dd>
                 <dt className="text-text-2">Custom exercises</dt>
                 <dd className="text-right tabular">{preview.info.customExercises}</dd>
                 {preview.info.hasActiveWorkout && (

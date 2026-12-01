@@ -2,6 +2,7 @@ import { defaultMeta } from '@/domain/defaults';
 import type { DataSnapshot } from '@/domain/types';
 import { CURRENT_SCHEMA_VERSION, migrateSnapshot, MIGRATIONS, type Migration, type RawSnapshot } from './migrations';
 import {
+  normalizeBodyweight,
   normalizeExercise,
   normalizeList,
   normalizeMeta,
@@ -42,6 +43,7 @@ export interface BackupPreview {
   firstWorkoutAt?: number;
   lastWorkoutAt?: number;
   hasActiveWorkout: boolean;
+  bodyweightEntries: number;
 }
 
 export type ParseResult = { ok: true; snapshot: DataSnapshot; preview: BackupPreview } | { ok: false; error: string };
@@ -97,6 +99,7 @@ export function parseBackup(
       workouts: d.workouts,
       activeWorkout: d.activeWorkout ?? null,
       restTimer: d.restTimer ?? null,
+      bodyweight: d.bodyweight,
     };
     raw = migrateSnapshot(input, version, migrations, target).snapshot;
   } catch (e) {
@@ -115,6 +118,7 @@ export function parseBackup(
     workouts: normalizeList(raw.workouts, normalizeWorkout).sort((a, b) => b.startedAt - a.startedAt),
     activeWorkout: normalizeWorkout(raw.activeWorkout),
     restTimer: normalizeRestTimer(raw.restTimer),
+    bodyweight: normalizeList(raw.bodyweight, normalizeBodyweight).sort((a, b) => b.date - a.date),
   };
   snapshot.meta.schemaVersion = target;
 
@@ -133,6 +137,7 @@ export function parseBackup(
       firstWorkoutAt: times.length ? Math.min(...times) : undefined,
       lastWorkoutAt: times.length ? Math.max(...times) : undefined,
       hasActiveWorkout: snapshot.activeWorkout !== null,
+      bodyweightEntries: snapshot.bodyweight.length,
     },
   };
 }

@@ -1,5 +1,6 @@
 import { DEFAULT_SETTINGS } from '@/domain/defaults';
 import {
+  type BodyweightEntry,
   EQUIPMENT,
   MUSCLES,
   TRACKING_TYPES,
@@ -137,6 +138,14 @@ export function normalizeWorkout(v: unknown): Workout | null {
     exercises: compact(arr(v.exercises).map(normalizeWorkoutExercise)),
     updatedAt: numOr(v.updatedAt, startedAt),
   };
+}
+
+export function normalizeBodyweight(v: unknown): BodyweightEntry | null {
+  if (!isRec(v) || typeof v.id !== 'string' || !v.id) return null;
+  const date = num(v.date);
+  const weightKg = num(v.weightKg);
+  if (date === undefined || weightKg === undefined || weightKg <= 0) return null;
+  return { id: v.id, date, weightKg, note: str(v.note), updatedAt: numOr(v.updatedAt, date) };
 }
 
 export function normalizeRestTimer(v: unknown): RestTimer | null {

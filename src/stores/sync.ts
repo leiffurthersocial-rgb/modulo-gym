@@ -9,6 +9,7 @@ import { hydrateRoutines, useRoutines } from './routines';
 import { hydrateWorkouts, useWorkouts } from './workouts';
 import { useActiveWorkout } from './activeWorkout';
 import { useRestTimer } from './restTimer';
+import { useBodyweight } from './bodyweight';
 
 /**
  * Write-through persistence: every store change is diffed and forwarded to
@@ -69,6 +70,7 @@ export function hydrateStores(s: DataSnapshot) {
     hydrateWorkouts(s.workouts);
     useActiveWorkout.setState({ workout: s.activeWorkout });
     useRestTimer.setState({ timer: s.restTimer });
+    useBodyweight.setState({ items: [...s.bodyweight].sort((a, b) => b.date - a.date) });
     useActiveWorkout.setState({ focusedId: null });
   } finally {
     paused = false;
@@ -83,6 +85,7 @@ export function bindRepository(repo: Repository) {
   syncCollection(useWorkouts, (s) => s.items, (w) => repo.upsertWorkout(w), (id) => repo.deleteWorkout(id));
   syncValue(useActiveWorkout, (s) => s.workout, (w) => repo.saveActiveWorkout(w));
   syncValue(useRestTimer, (s) => s.timer, (t) => repo.saveRestTimer(t));
+  syncCollection(useBodyweight, (s) => s.items, (b) => repo.upsertBodyweight(b), (id) => repo.deleteBodyweight(id));
 }
 
 export function isStorageFull(e: unknown): e is StorageFullError {
@@ -99,6 +102,7 @@ export function currentSnapshot(): DataSnapshot {
     workouts: useWorkouts.getState().items,
     activeWorkout: useActiveWorkout.getState().workout,
     restTimer: useRestTimer.getState().timer,
+    bodyweight: useBodyweight.getState().items,
   };
 }
 

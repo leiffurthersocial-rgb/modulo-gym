@@ -1,9 +1,10 @@
 import { defaultMeta } from '@/domain/defaults';
-import type { DataSnapshot, Exercise, ID, Meta, RestTimer, Routine, Settings, Workout } from '@/domain/types';
+import type { BodyweightEntry, DataSnapshot, Exercise, ID, Meta, RestTimer, Routine, Settings, Workout } from '@/domain/types';
 import { isQuotaError, StorageFullError, type KVDriver } from '../driver';
 import { KEYS, NS, type StoreKey } from '../keys';
 import { CURRENT_SCHEMA_VERSION, readRawSnapshot, runStorageMigrations, type Migration, MIGRATIONS } from '../migrations';
 import {
+  normalizeBodyweight,
   normalizeExercise,
   normalizeList,
   normalizeMeta,
@@ -30,6 +31,7 @@ export class LocalStorageRepository implements Repository {
   private exercises = new Map<ID, Exercise>();
   private routines = new Map<ID, Routine>();
   private workouts = new Map<ID, Workout>();
+  private bodyweight = new Map<ID, BodyweightEntry>();
   private readonly migrations: Migration[];
   private readonly schemaVersion: number;
   private readonly now: () => number;
@@ -67,11 +69,13 @@ export class LocalStorageRepository implements Repository {
       workouts: normalizeList(raw.workouts, normalizeWorkout).sort((a, b) => b.startedAt - a.startedAt),
       activeWorkout: normalizeWorkout(raw.activeWorkout),
       restTimer: normalizeRestTimer(raw.restTimer),
+      bodyweight: normalizeList(raw.bodyweight, normalizeBodyweight).sort((a, b) => b.date - a.date),
     };
 
     this.exercises = new Map(snapshot.exercises.map((e) => [e.id, e]));
     this.routines = new Map(snapshot.routines.map((r) => [r.id, r]));
     this.workouts = new Map(snapshot.workouts.map((w) => [w.id, w]));
+    this.bodyweight = new Map(snapshot.bodyweight.map((b) => [b.id, b]));
 
     if (mig.status !== 'newer') {
       this.write('meta', meta);
@@ -118,6 +122,14 @@ export class LocalStorageRepository implements Repository {
     if (this.workouts.delete(id)) this.write('workouts', [...this.workouts.values()]);
   }
 
+  async upsertBodyweight(b: BodyweightEntry) {
+    this.bodyweight.set(b.id, b);
+    this.write('bodyweight', [...this.bodyweight.values()]);
+  }
+  async deleteBodyweight(id: ID) {
+    if (this.bodyweight.delete(id)) this.write('bodyweight', [...this.bodyweight.values()]);
+  }
+
   async saveActiveWorkout(w: Workout | null) {
     if (w) this.write('activeWorkout', w);
     else this.driver.remove(KEYS.activeWorkout);
@@ -131,11 +143,13 @@ export class LocalStorageRepository implements Repository {
     this.exercises = new Map(s.exercises.map((e) => [e.id, e]));
     this.routines = new Map(s.routines.map((r) => [r.id, r]));
     this.workouts = new Map(s.workouts.map((w) => [w.id, w]));
+    this.bodyweight = new Map(s.bodyweight.map((b) => [b.id, b]));
     this.write('meta', s.meta);
     this.write('settings', s.settings);
     this.write('exercises', s.exercises);
     this.write('routines', s.routines);
     this.write('workouts', s.workouts);
+    this.write('bodyweight', s.bodyweight);
     await this.saveActiveWorkout(s.activeWorkout);
     await this.saveRestTimer(s.restTimer);
   }
@@ -145,6 +159,7 @@ export class LocalStorageRepository implements Repository {
     this.exercises.clear();
     this.routines.clear();
     this.workouts.clear();
+    this.bodyweight.clear();
   }
 
   async usageBytes() {

@@ -24,10 +24,15 @@ export interface Migration {
   up: (snapshot: RawSnapshot) => RawSnapshot;
 }
 
-/** Version 1 is the baseline layout; no migrations yet. */
-export const MIGRATIONS: Migration[] = [];
+export const MIGRATIONS: Migration[] = [
+  {
+    to: 2,
+    description: 'Add the bodyweight log',
+    up: (s) => ({ ...s, bodyweight: Array.isArray(s.bodyweight) ? s.bodyweight : [] }),
+  },
+];
 
-export const CURRENT_SCHEMA_VERSION = 1;
+export const CURRENT_SCHEMA_VERSION = 2;
 
 export class NewerSchemaError extends Error {
   constructor(

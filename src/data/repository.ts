@@ -1,4 +1,4 @@
-import type { DataSnapshot, Exercise, ID, Meta, RestTimer, Routine, Settings, Workout } from '@/domain/types';
+import type { BodyweightEntry, DataSnapshot, Exercise, ID, Meta, RestTimer, Routine, Settings, Workout } from '@/domain/types';
 
 /**
  * The only door between the app and persistent storage.
@@ -26,6 +26,9 @@ export interface Repository {
 
   upsertWorkout(workout: Workout): Promise<void>;
   deleteWorkout(id: ID): Promise<void>;
+
+  upsertBodyweight(entry: BodyweightEntry): Promise<void>;
+  deleteBodyweight(id: ID): Promise<void>;
 
   saveActiveWorkout(workout: Workout | null): Promise<void>;
   saveRestTimer(timer: RestTimer | null): Promise<void>;

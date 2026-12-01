@@ -20,6 +20,7 @@ const loaders = {
   exercises: () => import('@/features/exercises/ExercisesScreen'),
   exerciseDetail: () => import('@/features/exercises/ExerciseDetail'),
   stats: () => import('@/features/stats/StatsScreen'),
+  bodyweight: () => import('@/features/bodyweight/BodyweightScreen'),
   settings: () => import('@/features/settings/SettingsScreen'),
 };
 const LiveWorkout = lazy(loaders.live);
@@ -28,14 +29,16 @@ const WorkoutDetail = lazy(loaders.workoutDetail);
 const ExercisesScreen = lazy(loaders.exercises);
 const ExerciseDetail = lazy(loaders.exerciseDetail);
 const StatsScreen = lazy(loaders.stats);
+const BodyweightScreen = lazy(loaders.bodyweight);
 const SettingsScreen = lazy(loaders.settings);
 
 function usePrefetchRoutes() {
   useEffect(() => {
     // Small route chunks only; Stats (charts) loads on demand. Wait until the
     // app has settled so prefetching never competes with first interaction.
-    const { stats: _stats, ...rest } = loaders;
+    const { stats: _stats, bodyweight: _bw, ...rest } = loaders;
     void _stats;
+    void _bw;
     const h = window.setTimeout(() => Object.values(rest).forEach((load) => void load()), 3500);
     return () => window.clearTimeout(h);
   }, []);
@@ -61,6 +64,7 @@ export function App() {
             <Route path="/exercises" element={<ExercisesScreen />} />
             <Route path="/exercises/:id" element={<ExerciseDetail />} />
             <Route path="/stats" element={<StatsScreen />} />
+            <Route path="/stats/bodyweight" element={<BodyweightScreen />} />
             <Route path="/settings" element={<SettingsScreen />} />
             <Route path="*" element={<Navigate to="/workout" replace />} />
           </Routes>

@@ -14,6 +14,7 @@ import { exerciseHistory } from '@/domain/history';
 import { formatSet } from '@/domain/format';
 import { undoToast } from '@/ui/toast';
 import { ExerciseEditor } from './ExerciseEditor';
+import { RepMaxTable } from './RepMaxTable';
 
 export default function ExerciseDetail() {
   const { id = '' } = useParams();
@@ -70,6 +71,8 @@ export default function ExerciseDetail() {
             <p className="px-4 py-3 text-[17px] whitespace-pre-wrap">{exercise.notes}</p>
           </ListSection>
         )}
+
+        <RepMaxTable exercise={exercise} workouts={workouts} units={settings.units} />
 
         <ListSection header="History" footer={history.length ? undefined : 'Your sets for this exercise will appear here.'}>
           {history.length ? (

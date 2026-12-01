@@ -128,3 +128,22 @@ describe('runStorageMigrations', () => {
     expect(q && d.get(q)).toBe('{not json');
   });
 });
+
+describe('real migration v1 → v2 (bodyweight log)', () => {
+  it('upgrades a stored v1 install without touching workouts', async () => {
+    const { LocalStorageRepository } = await import('../local/LocalStorageRepository');
+    const d = new MemoryDriver();
+    const v1Workouts = [
+      { id: 'w1', name: 'Session A', startedAt: 1000, endedAt: 4000, notes: '', updatedAt: 1000, exercises: [{ id: 'e1', exerciseId: 'bb-bench-press', notes: '', sets: [{ id: 's1', type: 'working', weight: 80, reps: 8, completed: true }] }] },
+    ];
+    d.set(KEYS.meta, JSON.stringify({ schemaVersion: 1, installedAt: 1, onboarded: true, persist: 'granted', seedVersion: 1 }));
+    d.set(KEYS.workouts, JSON.stringify(v1Workouts));
+
+    const res = await new LocalStorageRepository(d).load();
+    expect(res.migratedFrom).toBe(1);
+    expect(res.snapshot.meta.schemaVersion).toBe(2);
+    expect(res.snapshot.bodyweight).toEqual([]);
+    expect(res.snapshot.workouts[0].exercises[0].sets[0]).toMatchObject({ weight: 80, reps: 8 });
+    expect(d.get(`${PRE_MIGRATION_PREFIX}1`)).not.toBeNull();
+  });
+});

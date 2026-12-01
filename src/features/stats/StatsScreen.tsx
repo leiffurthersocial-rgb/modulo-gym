@@ -22,6 +22,7 @@ import { PillSelect } from '@/ui/PillSelect';
 import { Icon } from '@/ui/icons';
 import { usePrIndex } from '@/features/history/usePrIndex';
 import { TooltipCard } from './ChartTooltip';
+import { BodyweightCard } from '@/features/bodyweight/BodyweightCard';
 
 type Metric = 'e1rm' | 'best' | 'volume';
 
@@ -95,6 +96,9 @@ export default function StatsScreen() {
           message="Log a few workouts to see e1RM trends, PRs, workouts per week and weekly sets per muscle."
           action={<Button onClick={() => navigate('/workout')}>Start a workout</Button>}
         />
+        <div className="px-4">
+          <BodyweightCard />
+        </div>
       </Page>
     );
   }
@@ -233,6 +237,8 @@ export default function StatsScreen() {
             <p className="py-6 text-center text-[15px] text-text-2">No exercises logged yet.</p>
           )}
         </Card>
+
+        <BodyweightCard />
 
         {/* Recent PRs */}
         <Card title="Recent PRs" className="md:col-span-2">

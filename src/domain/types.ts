@@ -153,6 +153,15 @@ export interface Settings {
   progressionHints: boolean;
 }
 
+export interface BodyweightEntry {
+  id: ID;
+  /** Epoch ms of the weigh-in. */
+  date: number;
+  weightKg: number;
+  note: string;
+  updatedAt: number;
+}
+
 export type PersistState = 'granted' | 'denied' | 'unsupported' | 'unknown';
 
 export interface Meta {
@@ -175,4 +184,5 @@ export interface DataSnapshot {
   workouts: Workout[];
   activeWorkout: Workout | null;
   restTimer: RestTimer | null;
+  bodyweight: BodyweightEntry[];
 }
