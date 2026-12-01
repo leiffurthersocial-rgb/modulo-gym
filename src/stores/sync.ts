@@ -69,6 +69,7 @@ export function hydrateStores(s: DataSnapshot) {
     hydrateWorkouts(s.workouts);
     useActiveWorkout.setState({ workout: s.activeWorkout });
     useRestTimer.setState({ timer: s.restTimer });
+    useActiveWorkout.setState({ focusedId: null });
   } finally {
     paused = false;
   }

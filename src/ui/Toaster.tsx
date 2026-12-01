@@ -36,7 +36,7 @@ export function Toaster() {
     <div
       aria-live="polite"
       className="pointer-events-none fixed inset-x-0 z-[60] flex flex-col items-center gap-2 px-4"
-      style={{ bottom: 'calc(env(safe-area-inset-bottom) + var(--tabbar-h) + 12px)' }}
+      style={{ bottom: 'calc(env(safe-area-inset-bottom) + var(--tabbar-h) + 76px)' }}
     >
       {toasts.map((t) => (
         <ToastView key={t.id} t={t} />
