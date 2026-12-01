@@ -12,6 +12,7 @@ import WorkoutHome from '@/features/workout/WorkoutHome';
 import LiveWorkout from '@/features/workout/live/LiveWorkout';
 import { RestTimerController } from '@/features/workout/RestTimerController';
 import HistoryScreen from '@/features/history/HistoryScreen';
+import WorkoutDetail from '@/features/history/WorkoutDetail';
 import ExercisesScreen from '@/features/exercises/ExercisesScreen';
 import ExerciseDetail from '@/features/exercises/ExerciseDetail';
 
@@ -33,7 +34,7 @@ export function App() {
             <Route path="/workout" element={<WorkoutHome />} />
             <Route path="/live" element={<LiveWorkout />} />
             <Route path="/history" element={<HistoryScreen />} />
-            <Route path="/history/:id" element={<HistoryScreen />} />
+            <Route path="/history/:id" element={<WorkoutDetail />} />
             <Route path="/exercises" element={<ExercisesScreen />} />
             <Route path="/exercises/:id" element={<ExerciseDetail />} />
             <Route path="/stats" element={<StatsScreen />} />

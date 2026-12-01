@@ -120,7 +120,7 @@ export function ExerciseCard({ we, exercise, history, settings, onMenu, large }:
       {!showNotes && !we.notes && exercise.notes && <p className="mx-4 mt-1.5 line-clamp-2 text-[13px] text-text-3 italic">{exercise.notes}</p>}
 
       <div
-        className="mt-2 grid gap-1.5 px-2 text-[11px] font-semibold tracking-wider text-text-3 uppercase"
+        className="set-grid mt-2 grid gap-1.5 px-2 text-[11px] font-semibold tracking-wider text-text-3 uppercase"
         style={{ gridTemplateColumns: SET_GRID(settings.showRir, columns.load !== null) }}
         aria-hidden="true"
       >

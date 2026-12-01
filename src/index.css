@@ -239,3 +239,21 @@ button {
 .animate-push {
   animation: push-in 340ms var(--ease-ios) both;
 }
+
+/* Live workout set-row columns */
+.set-grid {
+  --sg-set: 2rem;
+  --sg-load: 4.25rem;
+  --sg-reps: 3.5rem;
+  --sg-rir: 2.5rem;
+  --sg-check: 2.75rem;
+}
+@media (min-width: 768px) {
+  .set-grid {
+    --sg-set: 2.75rem;
+    --sg-load: 6rem;
+    --sg-reps: 5rem;
+    --sg-rir: 3.75rem;
+    --sg-check: 3.25rem;
+  }
+}

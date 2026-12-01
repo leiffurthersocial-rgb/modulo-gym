@@ -8,8 +8,9 @@ import { SwipeRow } from '@/ui/SwipeRow';
 import { NumberField } from './NumberField';
 import type { Columns } from './columns';
 
+/** Column widths come from CSS variables (see .set-grid in index.css) so iPad gets wider inputs. */
 export const SET_GRID = (showRir: boolean, hasLoad: boolean) =>
-  `2.25rem minmax(0,1fr) ${hasLoad ? 'minmax(3.75rem,5rem) ' : ''}minmax(3.25rem,4.25rem) ${showRir ? '2.75rem ' : ''}2.75rem`;
+  `var(--sg-set) minmax(0,1fr) ${hasLoad ? 'var(--sg-load) ' : ''}var(--sg-reps) ${showRir ? 'var(--sg-rir) ' : ''}var(--sg-check)`;
 
 interface SetRowProps {
   set: WorkoutSet;
@@ -32,7 +33,7 @@ function previousLabel(p: WorkoutSet | undefined, columns: Columns, units: Setti
   const count = columns.count === 'sec' ? formatDuration(p.durationSec ?? 0) : String(p.reps ?? 0);
   if (!columns.load) return columns.count === 'sec' ? count : `${count} reps`;
   const load = columns.load === 'pin' ? formatNumber(p.weight ?? 0) : formatNumber(displayWeight(p.weight ?? 0, units));
-  return `${load} × ${count}`;
+  return `${load}×${count}`;
 }
 
 export const SetRow = memo(function SetRow({
@@ -64,7 +65,7 @@ export const SetRow = memo(function SetRow({
   return (
     <SwipeRow onDelete={onDelete}>
       <div className={`transition-colors duration-200 ${set.completed ? 'bg-accent-soft' : ''}`}>
-        <div className="grid items-center gap-1.5 px-2 py-1" style={{ gridTemplateColumns: SET_GRID(settings.showRir, columns.load !== null) }}>
+        <div className="set-grid grid items-center gap-1.5 px-2 py-1" style={{ gridTemplateColumns: SET_GRID(settings.showRir, columns.load !== null) }}>
           <button
             type="button"
             onClick={onOpenMenu}
@@ -78,7 +79,7 @@ export const SetRow = memo(function SetRow({
             onClick={copyPrevious}
             disabled={!previous}
             aria-label={previous ? `Previous: ${previousLabel(previous, columns, units)}. Tap to copy` : 'No previous set'}
-            className="h-11 truncate rounded-[8px] px-1 text-center text-[14px] text-text-3 tabular active:bg-surface-2"
+            className="h-11 truncate rounded-[8px] px-0.5 text-center text-[13px] text-text-3 tabular active:bg-surface-2 md:text-[15px]"
           >
             {previousLabel(previous, columns, units)}
           </button>
