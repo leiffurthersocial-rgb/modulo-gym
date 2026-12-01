@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { Icon } from './icons';
 
 interface SheetProps {
   open: boolean;
@@ -104,8 +105,10 @@ export function Sheet({
         aria-labelledby={title ? titleId : undefined}
         tabIndex={-1}
         style={panelStyle}
-        className={`relative flex w-full flex-col overflow-hidden rounded-t-[14px] bg-grouped shadow-2xl outline-none md:max-w-[560px] md:rounded-[16px] ${
-          size === 'large' ? 'h-[92dvh] md:h-[min(86dvh,760px)]' : 'max-h-[92dvh]'
+        className={`relative flex w-full flex-col overflow-hidden bg-grouped shadow-[var(--shadow-float)] outline-none md:max-w-[580px] md:rounded-[var(--radius-sheet)] ${
+          size === 'large'
+            ? 'h-[93dvh] rounded-t-[var(--radius-sheet)] md:h-[min(86dvh,780px)]'
+            : 'mx-2 mb-[max(env(safe-area-inset-bottom),8px)] max-h-[90dvh] rounded-[var(--radius-sheet)] md:mx-0 md:mb-0'
         } ${closing ? 'translate-y-full transition-transform duration-[260ms] ease-[var(--ease-ios)] md:translate-y-0 md:scale-95 md:opacity-0' : 'animate-slide-up md:animate-fade-in'}`}
       >
         <div
@@ -115,22 +118,22 @@ export function Sheet({
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
         >
-          <div className="flex justify-center pt-1.5 md:hidden" aria-hidden="true">
-            <div className="h-[5px] w-9 rounded-full bg-surface-3" />
+          <div className="flex justify-center pt-2 md:hidden" aria-hidden="true">
+            <div className="h-[5px] w-10 rounded-full bg-surface-3" />
           </div>
           {(title || leading !== null || trailing) && (
-            <div className="flex h-12 items-center gap-2 px-2">
+            <div className="flex h-14 items-center gap-2 px-3">
               <div className="flex flex-1 justify-start">
                 {leading === undefined ? (
-                  <button type="button" onClick={onClose} className="pressable min-h-11 px-2 text-[17px] text-accent-ink">
-                    Cancel
+                  <button type="button" onClick={onClose} aria-label="Close" className="glass-flat pressable grid size-11 place-items-center rounded-full text-text">
+                    <Icon name="x" size={20} strokeWidth={2.6} />
                   </button>
                 ) : (
                   leading
                 )}
               </div>
               {title && (
-                <h2 id={titleId} className="truncate text-[17px] font-semibold">
+                <h2 id={titleId} className="truncate text-[17px] font-bold tracking-tight">
                   {title}
                 </h2>
               )}
@@ -138,7 +141,7 @@ export function Sheet({
             </div>
           )}
         </div>
-        <div className="scroller min-h-0 flex-1" style={{ paddingBottom: footer ? 0 : 'env(safe-area-inset-bottom)' }}>
+        <div className="scroller min-h-0 flex-1" style={{ paddingBottom: footer || size === 'auto' ? 0 : 'env(safe-area-inset-bottom)' }}>
           {children}
         </div>
         {footer && <div className="shrink-0 pb-safe">{footer}</div>}
@@ -148,7 +151,7 @@ export function Sheet({
   );
 }
 
-/** Text-style bar button for sheet headers ("Save", "Done", "Add"). */
+/** Capsule bar button for sheet and nav headers. `bold` = prominent (accent-filled) confirm action. */
 export function BarButton({
   children,
   onClick,
@@ -162,12 +165,19 @@ export function BarButton({
   bold?: boolean;
   tone?: 'accent' | 'danger';
 }) {
+  const look = bold
+    ? tone === 'danger'
+      ? 'bg-danger text-white'
+      : 'bg-accent text-on-accent'
+    : tone === 'danger'
+      ? 'glass-flat text-danger'
+      : 'glass-flat text-text';
   return (
     <button
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={`pressable min-h-11 px-2 text-[17px] disabled:opacity-35 ${bold ? 'font-semibold' : ''} ${tone === 'danger' ? 'text-danger' : 'text-accent-ink'}`}
+      className={`pressable h-11 min-w-11 rounded-full px-4 text-[16px] font-semibold disabled:opacity-35 ${look}`}
     >
       {children}
     </button>

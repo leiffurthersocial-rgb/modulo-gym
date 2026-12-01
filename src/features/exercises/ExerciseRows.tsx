@@ -25,7 +25,7 @@ export function ExerciseRows({
           <h3 className="sticky top-0 z-[1] -mx-4 bg-grouped/90 px-8 py-1 text-[13px] font-semibold text-text-2 backdrop-blur">
             {letter}
           </h3>
-          <ul className="overflow-hidden rounded-[var(--radius-card)] bg-surface">
+          <ul className="overflow-hidden card">
             {list.map((e) => {
               const order = selected ? selected.indexOf(e.id) : -1;
               const isSel = order >= 0;

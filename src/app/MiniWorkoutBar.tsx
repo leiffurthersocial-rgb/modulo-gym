@@ -26,14 +26,16 @@ export function MiniWorkoutBar() {
       <button
         type="button"
         onClick={() => navigate('/live')}
-        className="animate-rise-in pressable pointer-events-auto flex h-14 w-full max-w-[520px] items-center gap-3 rounded-[16px] bg-accent px-4 text-left text-on-accent shadow-xl shadow-black/40"
+        className="glass animate-pop-in pressable pointer-events-auto flex h-[54px] w-full max-w-[460px] items-center gap-3 rounded-full pr-5 pl-[7px] text-left"
       >
-        <Icon name="dumbbell" size={22} strokeWidth={2.4} />
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-[15px] font-bold">{workout.name}</span>
-          <span className="block text-[12px] font-semibold opacity-70">{rest > 0 ? `Resting · ${formatDuration(Math.ceil(rest / 1000))} left` : 'Tap to resume'}</span>
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-on-accent">
+          <Icon name="dumbbell" size={20} strokeWidth={2.4} />
         </span>
-        <span className="text-[17px] font-bold tabular">{formatDuration((now - workout.startedAt) / 1000)}</span>
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[15px] font-semibold">{workout.name}</span>
+          <span className="block text-[12px] font-medium text-text-2">{rest > 0 ? `Resting · ${formatDuration(Math.ceil(rest / 1000))} left` : 'Workout in progress'}</span>
+        </span>
+        <span className="font-rounded text-[18px] font-semibold tabular">{formatDuration((now - workout.startedAt) / 1000)}</span>
       </button>
     </div>
   );

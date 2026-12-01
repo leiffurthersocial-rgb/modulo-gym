@@ -12,7 +12,7 @@ export function BackupReminder() {
   if (!needsBackupReminder(meta, count)) return null;
 
   return (
-    <section aria-label="Backup reminder" className="animate-rise-in flex gap-3 rounded-[var(--radius-card)] bg-surface p-4">
+    <section aria-label="Backup reminder" className="animate-rise-in flex gap-3 card p-4">
       <span className="grid size-9 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-ink">
         <Icon name="shield" size={20} />
       </span>

@@ -42,12 +42,12 @@ export function KeypadBar() {
     },
   });
 
-  const btn = 'pressable flex h-10 min-w-[64px] items-center justify-center gap-1 rounded-[10px] bg-surface-3 px-3 text-[16px] font-semibold tabular';
+  const btn = 'pressable flex h-10 min-w-[68px] items-center justify-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--text)_10%,transparent)] px-3.5 text-[16px] font-semibold tabular';
   return (
     <div
       role="toolbar"
       aria-label="Adjust value"
-      className="chrome hairline-t px-safe fixed inset-x-0 z-[70] flex h-[52px] items-center gap-2 px-3"
+      className="glass-flat px-safe fixed inset-x-0 z-[70] flex h-[52px] items-center gap-2 px-3"
       style={{ top: top - 52 }}
     >
       <button type="button" className={btn} aria-label={`Minus ${field.stepLabel}`} {...keep(() => field.adjust(-field.step))}>
@@ -61,14 +61,14 @@ export function KeypadBar() {
       <div className="flex-1" />
       <button
         type="button"
-        className="pressable h-10 rounded-[10px] px-3 text-[16px] font-semibold text-accent-ink"
+        className="pressable h-10 rounded-full px-3 text-[16px] font-semibold text-accent-ink"
         {...keep(() => focusNextSetInput(document.activeElement as HTMLElement | null))}
       >
         Next
       </button>
       <button
         type="button"
-        className="pressable h-10 rounded-[10px] bg-accent px-4 text-[16px] font-semibold text-on-accent"
+        className="pressable h-10 rounded-full bg-accent px-5 text-[16px] font-semibold text-on-accent"
         onPointerDown={(e) => {
           e.preventDefault();
           (document.activeElement as HTMLElement | null)?.blur();

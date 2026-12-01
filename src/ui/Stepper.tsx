@@ -18,7 +18,7 @@ export function Stepper({
   label: string;
   format?: (v: number) => string;
 }) {
-  const btn = 'pressable grid size-11 place-items-center rounded-[10px] bg-surface-2 text-text disabled:opacity-30';
+  const btn = 'pressable grid size-11 place-items-center rounded-full bg-surface-2 text-text disabled:opacity-30';
   return (
     <div className="flex items-center gap-1" role="group" aria-label={label}>
       <button type="button" className={btn} aria-label={`Decrease ${label}`} disabled={value <= min} onClick={() => onChange(Math.max(min, value - step))}>

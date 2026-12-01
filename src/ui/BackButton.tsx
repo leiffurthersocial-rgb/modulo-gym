@@ -1,16 +1,18 @@
 import { useNavigate } from 'react-router-dom';
 import { Icon } from './icons';
 
+/** Round glass back button (chevron only, labelled for VoiceOver). */
 export function BackButton({ label = 'Back', to }: { label?: string; to?: string }) {
   const navigate = useNavigate();
   return (
     <button
       type="button"
       onClick={() => (to ? navigate(to) : navigate(-1))}
-      className="pressable flex min-h-11 max-w-full min-w-0 items-center gap-0.5 pr-2 text-[17px] text-accent-ink"
+      aria-label={`Back to ${label}`}
+      title={label}
+      className="glass-flat pressable grid size-11 shrink-0 place-items-center rounded-full text-text"
     >
-      <Icon name="chevronLeft" size={26} strokeWidth={2.4} className="-ml-1 shrink-0" />
-      <span className="truncate">{label}</span>
+      <Icon name="chevronLeft" size={22} strokeWidth={2.6} className="-ml-0.5" />
     </button>
   );
 }

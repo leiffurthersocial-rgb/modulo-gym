@@ -29,7 +29,7 @@ export function Calendar({
   const weekdayLabels = days.slice(0, 7).map((d) => format(d, 'EEEEE'));
 
   return (
-    <div className="mx-4 rounded-[var(--radius-card)] bg-surface p-3">
+    <div className="mx-4 card p-3">
       <div className="mb-2 flex items-center justify-between">
         <button type="button" aria-label="Previous month" onClick={() => onMonthChange(addMonths(month, -1))} className="pressable grid size-11 place-items-center text-accent-ink">
           <Icon name="chevronLeft" size={22} strokeWidth={2.5} />

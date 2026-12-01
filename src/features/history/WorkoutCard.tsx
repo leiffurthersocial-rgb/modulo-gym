@@ -22,7 +22,7 @@ export function workoutStats(w: Workout, byId: Record<ID, Exercise>) {
 export function WorkoutCard({ w, byId, units, prCount, onClick }: { w: Workout; byId: Record<ID, Exercise>; units: Units; prCount: number; onClick: () => void }) {
   const st = workoutStats(w, byId);
   return (
-    <button type="button" onClick={onClick} className="pressable block w-full rounded-[var(--radius-card)] bg-surface p-4 text-left">
+    <button type="button" onClick={onClick} className="pressable block w-full card p-4 text-left">
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
           <div className="truncate text-[17px] font-semibold">{w.name}</div>

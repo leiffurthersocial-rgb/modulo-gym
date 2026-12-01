@@ -80,7 +80,7 @@ export default function LiveWorkout() {
   const footer = (
     <div className="flex flex-col gap-4">
       <div>
-        <label htmlFor="workout-notes" className="mb-1.5 block px-4 text-[13px] tracking-wide text-text-2 uppercase">
+        <label htmlFor="workout-notes" className="mb-2 block px-1 text-[19px] leading-tight font-bold tracking-tight text-text">
           Workout notes
         </label>
         <textarea
@@ -89,7 +89,7 @@ export default function LiveWorkout() {
           onChange={(e) => workoutActions.setNotes(e.target.value)}
           rows={2}
           placeholder="Optional"
-          className="block w-full resize-none rounded-[var(--radius-card)] bg-surface px-4 py-3 text-[17px] text-text outline-none placeholder:text-text-3"
+          className="block w-full resize-none card px-4 py-3 text-[17px] text-text outline-none placeholder:text-text-3"
         />
       </div>
       <Button block variant="danger" onClick={() => setDiscarding(true)}>
@@ -101,15 +101,15 @@ export default function LiveWorkout() {
   return (
     <div className="flex h-full flex-col bg-grouped">
       {/* Header */}
-      <header className="chrome hairline-b pt-safe px-safe z-20 shrink-0">
-        <div className="flex h-[52px] items-center gap-1 px-1.5">
+      <header className="pt-safe px-safe relative z-20 shrink-0 bg-grouped">
+        <div className="flex h-[58px] items-center gap-2 px-4">
           <button
             type="button"
             onClick={() => navigate('/workout')}
             aria-label="Minimize workout"
-            className="pressable grid size-11 place-items-center rounded-full text-text-2"
+            className="glass-flat pressable grid size-11 place-items-center rounded-full text-text"
           >
-            <Icon name="chevronDown" size={24} strokeWidth={2.5} />
+            <Icon name="chevronDown" size={22} strokeWidth={2.6} />
           </button>
           <div className="min-w-0 flex-1 text-center">
             {editingName ? (
@@ -123,25 +123,26 @@ export default function LiveWorkout() {
                 className="w-full bg-transparent text-center text-[16px] font-semibold outline-none"
               />
             ) : (
-              <button type="button" onClick={() => setEditingName(true)} className="max-w-full truncate text-[16px] font-semibold" aria-label={`Workout name: ${workout.name}. Tap to rename`}>
+              <button type="button" onClick={() => setEditingName(true)} className="max-w-full truncate text-[16px] font-bold tracking-tight" aria-label={`Workout name: ${workout.name}. Tap to rename`}>
                 {workout.name}
               </button>
             )}
-            <div className="text-[13px] font-medium text-text-2 tabular" aria-label="Elapsed time">
+            <div className="font-rounded text-[14px] font-semibold text-accent-ink tabular" aria-label="Elapsed time">
               {formatDuration((now - workout.startedAt) / 1000)}
             </div>
           </div>
-          <Button size="sm" onClick={() => setFinishing(true)} className="px-4">
+          <Button size="sm" onClick={() => setFinishing(true)} className="px-5">
             Finish
           </Button>
         </div>
         <RestBar />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-full h-5 bg-gradient-to-b from-[var(--bg-grouped)] to-transparent" />
       </header>
 
       {twoPane ? (
         <div className="px-safe flex min-h-0 flex-1">
           {/* Left: exercise list */}
-          <aside className="scroller scroller-locked w-[min(36%,380px)] shrink-0 border-r-[0.5px] border-separator p-4" style={bottomPad} aria-label="Exercises">
+          <aside className="scroller scroller-locked w-[min(36%,380px)] shrink-0 p-4 pr-2" style={bottomPad} aria-label="Exercises">
             <SortableList
               items={exercises}
               onReorder={workoutActions.reorderExercises}
@@ -151,7 +152,7 @@ export default function LiveWorkout() {
                 const done = we.sets.filter((s) => s.completed).length;
                 const active = we.id === focused?.id;
                 return (
-                  <div className={`flex items-center rounded-[14px] pr-3 transition-colors ${active ? 'bg-accent-soft ring-2 ring-accent' : 'bg-surface'}`}>
+                  <div className={`flex items-center rounded-[18px] pr-3 transition-all duration-300 ${active ? 'bg-accent-soft shadow-[inset_0_0_0_1.5px_var(--accent-ink)]' : 'bg-surface shadow-[var(--shadow-card)]'}`}>
                     {handle}
                     <button type="button" onClick={() => workoutActions.focus(we.id)} className="min-w-0 flex-1 py-3 text-left" aria-current={active}>
                       <span className="block truncate text-[16px] font-semibold">{ex?.name}</span>
@@ -247,7 +248,7 @@ export default function LiveWorkout() {
             onReorder={workoutActions.reorderExercises}
             className="flex flex-col gap-2"
             renderItem={(we, handle) => (
-              <div className="flex items-center rounded-[14px] bg-surface pr-4">
+              <div className="flex items-center rounded-[18px] bg-surface pr-4">
                 {handle}
                 <span className="flex-1 truncate py-3.5 text-[17px] font-semibold">{byId[we.exerciseId]?.name}</span>
                 <span className="text-[14px] text-text-2 tabular">{we.sets.length} sets</span>
@@ -300,7 +301,7 @@ function NextExerciseButton({ exercises, current, names }: { exercises: WorkoutE
     <button
       type="button"
       onClick={() => workoutActions.focus(next.id)}
-      className="pressable mt-4 flex w-full items-center justify-between rounded-[14px] bg-surface px-4 py-3 text-left"
+      className="pressable mt-4 flex w-full items-center justify-between rounded-[18px] bg-surface px-4 py-3 text-left"
     >
       <span>
         <span className="block text-[12px] font-semibold tracking-wide text-text-2 uppercase">Next exercise</span>
@@ -314,7 +315,7 @@ function NextExerciseButton({ exercises, current, names }: { exercises: WorkoutE
 function EmptyLive({ onAdd }: { onAdd: () => void }) {
   return (
     <div className="flex flex-col items-center px-6 py-16 text-center">
-      <div className="mb-4 grid size-16 place-items-center rounded-2xl bg-accent-soft text-accent-ink">
+      <div className="mb-4 grid size-16 place-items-center rounded-[24px] bg-accent-soft text-accent-ink">
         <Icon name="dumbbell" size={32} />
       </div>
       <h2 className="text-[20px] font-semibold">Empty workout</h2>

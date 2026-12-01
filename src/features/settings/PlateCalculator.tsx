@@ -33,7 +33,7 @@ export function PlateCalculator({ open, onClose }: { open: boolean; onClose: () 
           <NumberField label={`Target weight in ${u}`} value={target} onChange={setTarget} className="h-14 text-[28px]" />
         </div>
 
-        <div className="mt-6 flex h-40 items-center justify-center rounded-[18px] bg-surface" role="img" aria-label={`Per side: ${r.perSide.length ? r.perSide.map((p) => formatNumber(p)).join(', ') : 'no plates'}`}>
+        <div className="mt-6 flex h-40 items-center justify-center card" role="img" aria-label={`Per side: ${r.perSide.length ? r.perSide.map((p) => formatNumber(p)).join(', ') : 'no plates'}`}>
           <div className="h-3 max-w-24 flex-1 rounded-l-full bg-surface-3" />
           <div className="h-6 w-2.5 rounded-[2px] bg-text-3" />
           {r.perSide.map((p, i) => (
@@ -62,7 +62,7 @@ export function PlateCalculator({ open, onClose }: { open: boolean; onClose: () 
           {r.remainder > 0 && <span className="text-warning"> · {formatNumber(r.remainder)} {u} short</span>}
         </p>
 
-        <h3 className="mt-8 mb-2 px-1 text-[13px] tracking-wide text-text-2 uppercase">Available plates</h3>
+        <h3 className="mt-8 mb-2 px-1 text-[19px] leading-tight font-bold tracking-tight text-text">Available plates</h3>
         <div className="flex flex-wrap gap-2">
           {ALL_PLATES[u].map((p) => (
             <Chip key={p} selected={plates.includes(p)} onClick={() => togglePlate(p)}>

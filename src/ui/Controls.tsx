@@ -13,8 +13,8 @@ export function SearchField({
   autoFocus?: boolean;
 }) {
   return (
-    <div className="relative px-4 pb-2">
-      <Icon name="search" size={18} className="pointer-events-none absolute top-1/2 left-6.5 -translate-y-[calc(50%+4px)] text-text-2" />
+    <div className="relative px-4 pb-2.5">
+      <Icon name="search" size={18} className="pointer-events-none absolute top-1/2 left-7.5 -translate-y-[calc(50%+4px)] text-text-2" />
       <input
         type="search"
         inputMode="search"
@@ -27,14 +27,14 @@ export function SearchField({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
-        className="h-10 w-full rounded-[10px] bg-surface-2 pr-9 pl-9 text-[17px] text-text outline-none placeholder:text-text-2 [&::-webkit-search-cancel-button]:hidden"
+        className="h-10 w-full rounded-[var(--radius-field)] bg-surface-2 pr-9 pl-9 text-[17px] text-text outline-none placeholder:text-text-2 [&::-webkit-search-cancel-button]:hidden"
       />
       {value && (
         <button
           type="button"
           aria-label="Clear search"
           onClick={() => onChange('')}
-          className="absolute top-0 right-4 grid h-10 w-10 place-items-center text-text-2"
+          className="absolute top-0 right-5 grid h-11 w-10 place-items-center text-text-2"
         >
           <span className="grid size-[18px] place-items-center rounded-full bg-text-3 text-surface">
             <Icon name="x" size={12} strokeWidth={3} />
@@ -59,8 +59,8 @@ export function Chip({
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={`pressable min-h-[36px] shrink-0 rounded-full px-3.5 text-[15px] font-medium whitespace-nowrap transition-colors ${
-        selected ? 'bg-accent text-on-accent' : 'bg-surface text-text'
+      className={`pressable min-h-[38px] shrink-0 rounded-full px-4 text-[15px] font-semibold whitespace-nowrap transition-colors duration-200 ${
+        selected ? 'bg-accent text-on-accent' : 'bg-surface text-text shadow-[var(--shadow-card)]'
       }`}
     >
       {children}
@@ -89,11 +89,11 @@ export function SegmentedControl<T extends string | number>({
 }) {
   const idx = Math.max(0, options.findIndex((o) => o.value === value));
   return (
-    <div role="radiogroup" aria-label={label} className="relative flex h-9 rounded-[9px] bg-surface-2 p-0.5">
+    <div role="radiogroup" aria-label={label} className="relative flex h-10 rounded-full bg-surface-2 p-[3px]">
       <div
         aria-hidden="true"
-        className="absolute top-0.5 bottom-0.5 rounded-[7px] bg-surface-3 shadow-sm transition-transform duration-200 ease-[var(--ease-ios)]"
-        style={{ width: `calc((100% - 4px) / ${options.length})`, transform: `translateX(${idx * 100}%)` }}
+        className="absolute top-[3px] bottom-[3px] rounded-full bg-[var(--seg-thumb)] shadow-[0_2px_8px_rgb(0_0_0/0.12),0_0_0_0.5px_rgb(0_0_0/0.04)] transition-transform duration-500 ease-[var(--ease-spring)]"
+        style={{ width: `calc((100% - 6px) / ${options.length})`, transform: `translateX(${idx * 100}%)` }}
       />
       {options.map((o) => (
         <button
@@ -102,7 +102,7 @@ export function SegmentedControl<T extends string | number>({
           role="radio"
           aria-checked={o.value === value}
           onClick={() => onChange(o.value)}
-          className={`relative z-10 flex-1 text-[14px] font-semibold ${o.value === value ? 'text-text' : 'text-text-2'}`}
+          className={`relative z-10 flex-1 text-[14px] font-semibold transition-colors ${o.value === value ? 'text-text' : 'text-text-2'}`}
         >
           {o.label}
         </button>
@@ -159,8 +159,8 @@ export function SwitchRow({
 }) {
   const id = useId();
   return (
-    <label htmlFor={id} className="group flex min-h-[48px] w-full items-center pl-4">
-      <span className="flex min-h-[48px] flex-1 items-center gap-3 py-2 pr-4 shadow-[inset_0_-0.5px_0_var(--separator)] group-last:shadow-none">
+    <label htmlFor={id} className="group flex min-h-[52px] w-full items-center pl-4">
+      <span className="flex min-h-[52px] flex-1 items-center gap-3 py-2 pr-4 shadow-[inset_0_-0.5px_0_var(--separator)] group-last:shadow-none">
         <span className="min-w-0 flex-1">
           <span className="block text-[17px]">{title}</span>
           {subtitle && <span className="mt-0.5 block text-[13px] text-text-2">{subtitle}</span>}
@@ -189,8 +189,8 @@ export function SelectRow<T extends string | number>({
   const id = useId();
   const current = options.find((o) => o.value === value);
   return (
-    <div className="group relative flex min-h-[48px] w-full items-center pl-4 has-[select:active]:bg-surface-2">
-      <span className="flex min-h-[48px] flex-1 items-center gap-2 py-2.5 pr-4 shadow-[inset_0_-0.5px_0_var(--separator)] group-last:shadow-none">
+    <div className="group relative flex min-h-[52px] w-full items-center pl-4 has-[select:active]:bg-surface-2">
+      <span className="flex min-h-[52px] flex-1 items-center gap-2 py-2.5 pr-4 shadow-[inset_0_-0.5px_0_var(--separator)] group-last:shadow-none">
         <label htmlFor={id} className="flex-1 text-[17px]">
           {title}
         </label>
@@ -224,8 +224,8 @@ export function TextRow({
   ...props
 }: { label: string } & InputHTMLAttributes<HTMLInputElement>) {
   return (
-    <div className="group flex min-h-[48px] items-center pl-4">
-      <div className="flex min-h-[48px] flex-1 items-center pr-4 shadow-[inset_0_-0.5px_0_var(--separator)] group-last:shadow-none">
+    <div className="group flex min-h-[52px] items-center pl-4">
+      <div className="flex min-h-[52px] flex-1 items-center pr-4 shadow-[inset_0_-0.5px_0_var(--separator)] group-last:shadow-none">
         <input
           aria-label={label}
           placeholder={label}

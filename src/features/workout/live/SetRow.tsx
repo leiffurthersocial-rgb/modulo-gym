@@ -64,13 +64,13 @@ export const SetRow = memo(function SetRow({
 
   return (
     <SwipeRow onDelete={onDelete}>
-      <div className={`transition-colors duration-200 ${set.completed ? 'bg-accent-soft' : ''}`}>
+      <div className={`mx-1.5 rounded-[16px] transition-colors duration-300 ${set.completed ? 'bg-accent-soft' : ''}`}>
         <div className="set-grid grid items-center gap-1.5 px-2 py-1" style={{ gridTemplateColumns: SET_GRID(settings.showRir, columns.load !== null) }}>
           <button
             type="button"
             onClick={onOpenMenu}
             aria-label={`Set ${badge}, ${set.type}. Options`}
-            className={`pressable grid h-11 place-items-center rounded-[8px] text-[16px] font-bold tabular ${badgeColor}`}
+            className={`pressable grid h-11 place-items-center rounded-full font-rounded text-[17px] font-semibold tabular ${badgeColor}`}
           >
             {badge}
           </button>
@@ -79,7 +79,7 @@ export const SetRow = memo(function SetRow({
             onClick={copyPrevious}
             disabled={!previous}
             aria-label={previous ? `Previous: ${previousLabel(previous, columns, units)}. Tap to copy` : 'No previous set'}
-            className="h-11 truncate rounded-[8px] px-0.5 text-center text-[13px] text-text-2 tabular active:bg-surface-2 md:text-[15px]"
+            className="h-11 truncate rounded-[10px] px-0.5 text-center text-[13px] text-text-2 tabular active:bg-surface-2 md:text-[15px]"
           >
             {previousLabel(previous, columns, units)}
           </button>
@@ -130,8 +130,8 @@ export const SetRow = memo(function SetRow({
             onClick={onToggle}
             aria-pressed={set.completed}
             aria-label={set.completed ? `Set ${badge} done. Tap to undo` : `Complete set ${badge}`}
-            className={`pressable grid size-11 place-items-center rounded-[10px] transition-colors duration-150 ${
-              set.completed ? 'bg-accent text-on-accent' : 'bg-surface-2 text-text-2'
+            className={`pressable grid size-11 place-items-center rounded-full transition-colors duration-200 ${
+              set.completed ? 'bg-accent text-on-accent shadow-[0_2px_10px_color-mix(in_srgb,var(--accent)_45%,transparent)]' : 'bg-surface-2 text-text-2'
             }`}
           >
             <Icon name="check" size={22} strokeWidth={3} />

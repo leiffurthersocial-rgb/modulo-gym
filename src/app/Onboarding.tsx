@@ -40,7 +40,7 @@ export function Onboarding() {
           ))}
         </div>
         {step > 0 && (
-          <button type="button" className="pressable min-h-11 px-2 text-[17px] text-accent-ink" onClick={() => setStep((s) => s - 1)}>
+          <button type="button" className="glass-flat pressable h-11 rounded-full px-4 text-[16px] font-semibold text-text" onClick={() => setStep((s) => s - 1)}>
             Back
           </button>
         )}
@@ -105,7 +105,7 @@ export function Onboarding() {
                   type="button"
                   aria-pressed={settings.defaultRestSeconds === s}
                   onClick={() => updateSettings({ defaultRestSeconds: s })}
-                  className={`pressable h-16 rounded-[14px] border-2 text-[20px] font-bold tabular ${
+                  className={`pressable h-16 rounded-[18px] border-2 text-[20px] font-bold tabular ${
                     settings.defaultRestSeconds === s ? 'border-accent bg-accent-soft' : 'border-transparent bg-surface'
                   }`}
                 >
@@ -186,7 +186,7 @@ function Feature({ icon, title, text }: { icon: IconName; title: string; text: s
 
 function ChoiceCard({ icon, title, text, onClick }: { icon: IconName; title: string; text: string; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className="pressable flex items-center gap-4 rounded-[18px] bg-surface p-4 text-left">
+    <button type="button" onClick={onClick} className="pressable flex items-center gap-4 card p-4 text-left">
       <span className="grid size-12 shrink-0 place-items-center rounded-[14px] bg-accent text-on-accent">
         <Icon name={icon} size={24} strokeWidth={2.25} />
       </span>

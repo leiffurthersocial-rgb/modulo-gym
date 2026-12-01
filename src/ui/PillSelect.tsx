@@ -20,7 +20,7 @@ export function PillSelect<T extends string | number>({
   const id = useId();
   const current = options.find((o) => o.value === value);
   return (
-    <span className={`relative inline-flex min-h-11 items-center gap-1 rounded-[10px] bg-surface-2 pr-2.5 pl-3 has-[select:focus-visible]:outline-2 has-[select:focus-visible]:outline-accent-ink ${className}`}>
+    <span className={`relative inline-flex min-h-11 items-center gap-1 rounded-[var(--radius-field)] bg-surface-2 pr-2.5 pl-3 has-[select:focus-visible]:outline-2 has-[select:focus-visible]:outline-accent-ink ${className}`}>
       <span className="text-[16px] font-semibold tabular">{display ?? current?.label ?? '—'}</span>
       <Icon name="chevronDown" size={13} strokeWidth={2.75} className="text-text-3" />
       <select

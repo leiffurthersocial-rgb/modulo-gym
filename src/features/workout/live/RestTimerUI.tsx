@@ -18,9 +18,9 @@ export function RestBar() {
       type="button"
       onClick={() => restTimerActions.setExpanded(!expanded)}
       aria-label={done ? 'Rest over' : `Rest ${formatDuration(left / 1000)} remaining. ${expanded ? 'Hide' : 'Show'} timer`}
-      className={`relative flex h-8 w-full items-center justify-center overflow-hidden text-[14px] font-semibold tabular ${done ? 'bg-accent text-on-accent' : 'bg-surface-2 text-text'}`}
+      className={`relative mx-auto mb-2 flex h-9 w-[min(100%-32px,420px)] items-center justify-center overflow-hidden rounded-full text-[14px] font-semibold tabular ${done ? 'bg-accent text-on-accent' : 'bg-surface-2 text-text'}`}
     >
-      {!done && <span className="absolute inset-y-0 left-0 bg-accent/30" style={{ width: `${pct}%`, transition: 'width 250ms linear' }} aria-hidden="true" />}
+      {!done && <span className="absolute inset-y-0 left-0 rounded-full bg-accent/35" style={{ width: `${pct}%`, transition: 'width 250ms linear' }} aria-hidden="true" />}
       <span className="relative flex items-center gap-1.5">
         <Icon name="timer" size={15} strokeWidth={2.5} />
         {done ? 'Rest over. Go!' : `Rest ${formatDuration(Math.ceil(left / 1000))}`}
@@ -46,7 +46,7 @@ export function RestPanel() {
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-3" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 10px)' }}>
       <section
         aria-label="Rest timer"
-        className={`animate-slide-up pointer-events-auto flex w-full max-w-[520px] items-center gap-3 rounded-[22px] p-3 shadow-2xl shadow-black/50 ${done ? 'bg-accent text-on-accent' : 'chrome bg-surface-2/90'}`}
+        className={`animate-pop-in pointer-events-auto flex w-full max-w-[520px] items-center gap-3 rounded-[var(--radius-sheet)] p-3 ${done ? 'bg-accent text-on-accent shadow-[var(--shadow-float)]' : 'glass'}`}
       >
         <div className="relative grid size-[84px] shrink-0 place-items-center">
           <svg viewBox="0 0 80 80" className="absolute inset-0 -rotate-90" aria-hidden="true">
@@ -68,7 +68,7 @@ export function RestPanel() {
         </div>
         <div className="min-w-0 flex-1">
           <div className={`text-[12px] font-semibold tracking-wider uppercase ${done ? '' : 'text-text-2'}`}>{done ? 'Rest over' : 'Rest'}</div>
-          <div className="text-[44px] leading-none font-bold tracking-tight tabular" aria-live="off">
+          <div className="font-rounded text-[46px] leading-none font-semibold tracking-tight tabular" aria-live="off">
             {formatDuration(Math.ceil(left / 1000))}
           </div>
         </div>
@@ -88,7 +88,7 @@ export function RestPanel() {
             </TimerBtn>
           </div>
         ) : (
-          <button type="button" onClick={() => restTimerActions.skip()} className="pressable h-12 rounded-[14px] bg-on-accent px-5 text-[17px] font-bold text-accent">
+          <button type="button" onClick={() => restTimerActions.skip()} className="pressable h-12 rounded-full bg-on-accent px-6 text-[17px] font-bold text-accent">
             OK
           </button>
         )}
@@ -103,7 +103,7 @@ function TimerBtn({ children, onClick, label, accent }: { children: React.ReactN
       type="button"
       aria-label={label}
       onClick={onClick}
-      className={`pressable grid h-11 w-[60px] place-items-center rounded-[12px] text-[16px] font-bold tabular ${accent ? 'bg-accent text-on-accent' : 'bg-surface-3 text-text'}`}
+      className={`pressable grid h-11 w-[62px] place-items-center rounded-full text-[16px] font-semibold tabular ${accent ? 'bg-accent text-on-accent' : 'bg-[color-mix(in_srgb,var(--text)_10%,transparent)] text-text'}`}
     >
       {children}
     </button>

@@ -37,7 +37,7 @@ export default function BodyweightScreen() {
           <EmptyState icon="chart" title="No weigh-ins yet" message="Log your bodyweight to see the trend." action={<Button icon="plus" onClick={() => setEditing('new')}>Log bodyweight</Button>} />
         ) : (
           <>
-            <div className="mx-4 mb-6 rounded-[18px] bg-surface p-4">
+            <div className="mx-4 mb-6 card p-4">
               <div className="mb-3">
                 <SegmentedControl<Range>
                   label="Range"
@@ -57,7 +57,7 @@ export default function BodyweightScreen() {
                 <p className="py-10 text-center text-[15px] text-text-2">Not enough weigh-ins in this range.</p>
               )}
             </div>
-            <section className="mx-4 overflow-hidden rounded-[var(--radius-card)] bg-surface" aria-label="Weigh-ins">
+            <section className="mx-4 overflow-hidden card" aria-label="Weigh-ins">
               {items.map((e, i) => {
                 const prev = items[i + 1];
                 const diff = prev ? displayWeight(e.weightKg, units) - displayWeight(prev.weightKg, units) : undefined;

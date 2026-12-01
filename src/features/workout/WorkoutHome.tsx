@@ -74,7 +74,7 @@ export default function WorkoutHome() {
         ) : (
           <section aria-labelledby="routines-h">
             <div className="mb-2 flex items-center justify-between">
-              <h2 id="routines-h" className="text-[22px] font-bold tracking-tight">
+              <h2 id="routines-h" className="text-[22px] font-bold tracking-[-0.02em]">
                 Routines
               </h2>
               <Button variant="plain" size="sm" icon="plus" onClick={() => setEditing('new')}>
@@ -127,13 +127,13 @@ function UpNextCard({ routine, lastDone, onStart }: { routine: Routine; lastDone
   return (
     <section
       aria-label="Up next"
-      className="animate-rise-in relative overflow-hidden rounded-[20px] bg-surface p-5"
-      style={{ backgroundImage: 'radial-gradient(120% 90% at 100% 0%, var(--accent-soft), transparent 60%)' }}
+      className="animate-rise-in relative overflow-hidden card rounded-[var(--radius-panel)] p-6"
+      style={{ backgroundImage: 'radial-gradient(140% 100% at 100% 0%, var(--accent-soft), transparent 62%)' }}
     >
       <div className="flex items-center gap-1.5 text-[13px] font-semibold tracking-wide text-accent-ink uppercase">
         <Icon name="sparkle" size={14} strokeWidth={2.5} /> Up next
       </div>
-      <h2 className="mt-1 text-[30px] leading-tight font-bold tracking-tight">{routine.name}</h2>
+      <h2 className="mt-1 text-[32px] leading-tight font-bold tracking-[-0.02em]">{routine.name}</h2>
       <p className="mt-1 text-[15px] text-text-2">
         {routine.exercises.length} exercises · {lastDone ? `last done ${relativeDay(lastDone).toLowerCase()}` : 'not done yet'}
       </p>
@@ -151,7 +151,7 @@ function ResumeCard({ name, startedAt, onResume }: { name: string; startedAt: nu
     <button
       type="button"
       onClick={onResume}
-      className="pressable flex items-center gap-4 rounded-[20px] bg-accent p-5 text-left text-on-accent"
+      className="pressable flex items-center gap-4 rounded-[var(--radius-panel)] bg-accent p-5 text-left text-on-accent shadow-[0_8px_24px_color-mix(in_srgb,var(--accent)_30%,transparent)]"
     >
       <span className="grid size-12 place-items-center rounded-full bg-on-accent/10">
         <Icon name="timer" size={26} strokeWidth={2.4} />
@@ -160,7 +160,7 @@ function ResumeCard({ name, startedAt, onResume }: { name: string; startedAt: nu
         <span className="block text-[13px] font-semibold tracking-wide uppercase opacity-70">In progress</span>
         <span className="block truncate text-[20px] font-bold">{name}</span>
       </span>
-      <span className="text-[20px] font-bold tabular">{formatDuration((now - startedAt) / 1000)}</span>
+      <span className="font-rounded text-[24px] font-semibold tabular">{formatDuration((now - startedAt) / 1000)}</span>
     </button>
   );
 }
@@ -180,16 +180,16 @@ function RoutineCard({
 }) {
   const names = useExerciseNames(routine);
   return (
-    <div className="flex flex-col rounded-[var(--radius-card)] bg-surface">
-      <button type="button" onClick={onOpen} className="row-pressable flex-1 rounded-t-[var(--radius-card)] px-4 pt-3.5 pb-2 text-left">
+    <div className="flex flex-col card">
+      <button type="button" onClick={onOpen} className="row-pressable flex-1 rounded-t-[var(--radius-card)] px-5 pt-4 pb-2 text-left">
         <div className="flex items-center gap-2">
           <span className="truncate text-[17px] font-semibold">{routine.name}</span>
-          {isNext && <span className="shrink-0 rounded-[5px] bg-accent-soft px-1.5 py-px text-[11px] font-bold text-accent-ink">NEXT</span>}
+          {isNext && <span className="shrink-0 rounded-full bg-accent-soft px-2 py-px text-[11px] font-bold text-accent-ink">NEXT</span>}
           <Icon name="chevronRight" size={16} strokeWidth={2.5} className="ml-auto shrink-0 text-text-3" />
         </div>
         <p className="mt-1 line-clamp-2 text-[14px] text-text-2">{names || 'No exercises yet'}</p>
       </button>
-      <div className="flex items-center justify-between gap-2 px-4 pb-3">
+      <div className="flex items-center justify-between gap-2 px-5 pb-4">
         <span className="text-[13px] text-text-2">{lastDone ? relativeDay(lastDone) : 'Never done'}</span>
         <Button size="sm" variant="tinted" icon="play" onClick={onStart} disabled={!routine.exercises.length}>
           Start

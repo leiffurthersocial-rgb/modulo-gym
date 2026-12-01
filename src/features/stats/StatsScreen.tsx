@@ -279,8 +279,8 @@ export default function StatsScreen() {
 
 function Tile({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-[var(--radius-card)] bg-surface px-3 py-3">
-      <div className="text-[28px] leading-none font-bold tabular">{value}</div>
+    <div className="card px-4 py-3.5">
+      <div className="font-rounded text-[30px] leading-none font-semibold tabular">{value}</div>
       <div className="mt-1 text-[13px] text-text-2">{label}</div>
     </div>
   );
@@ -288,10 +288,10 @@ function Tile({ label, value }: { label: string; value: string }) {
 
 function Card({ title, subtitle, action, children, className = '' }: { title: string; subtitle?: string; action?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
-    <section className={`rounded-[18px] bg-surface p-4 ${className}`} aria-label={title}>
+    <section className={`card p-5 ${className}`} aria-label={title}>
       <div className="mb-2 flex items-start gap-2">
         <div className="min-w-0 flex-1">
-          <h2 className="text-[17px] font-semibold">{title}</h2>
+          <h2 className="text-[19px] font-bold tracking-tight">{title}</h2>
           {subtitle && <p className="text-[13px] text-text-2">{subtitle}</p>}
         </div>
         {action}
@@ -359,8 +359,8 @@ function ExerciseBests({
   return (
     <div className={`mt-3 grid gap-2 ${items.length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`}>
       {items.map((i) => (
-        <div key={i.label} className="rounded-[12px] bg-surface-2 px-2 py-2 text-center">
-          <div className="text-[15px] font-bold tabular">{i.value}</div>
+        <div key={i.label} className="rounded-[var(--radius-field)] bg-surface-2 px-2 py-2 text-center">
+          <div className="font-rounded text-[16px] font-semibold tabular">{i.value}</div>
           <div className="text-[12px] text-text-2">{i.label}</div>
         </div>
       ))}

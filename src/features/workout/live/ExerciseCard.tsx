@@ -74,26 +74,26 @@ export function ExerciseCard({ we, exercise, history, settings, onMenu, large }:
   const menuSet = we.sets.find((s) => s.id === setMenu);
 
   return (
-    <article className="rounded-[18px] bg-surface pb-2" aria-label={exercise.name}>
+    <article className="card pb-3" aria-label={exercise.name}>
       <header className="flex items-start gap-2 pt-3 pr-1.5 pl-4">
         <div className="min-w-0 flex-1 pt-0.5">
-          <h3 className={`font-semibold text-accent-ink ${large ? 'text-[22px]' : 'text-[18px]'} leading-tight`}>{exercise.name}</h3>
+          <h3 className={`font-bold tracking-tight text-accent-ink ${large ? 'text-[24px]' : 'text-[19px]'} leading-tight`}>{exercise.name}</h3>
           <p className="mt-0.5 text-[13px] text-text-2">
             {MUSCLE_LABEL[exercise.primaryMuscle]}
             {target ? ` · ${target.sets} × ${target.repMin === target.repMax ? target.repMin : `${target.repMin}–${target.repMax}`}` : ''}
             {target?.rir !== undefined ? ` · RIR ${target.rir}` : ''}
           </p>
         </div>
-        <button type="button" onClick={() => setShowNotes((v) => !v)} aria-label="Exercise notes" className="pressable grid size-11 place-items-center rounded-full text-text-2">
+        <button type="button" onClick={() => setShowNotes((v) => !v)} aria-label="Exercise notes" className="pressable grid size-11 place-items-center rounded-full bg-surface-2 text-text-2">
           <Icon name="note" size={20} />
         </button>
-        <button type="button" onClick={onMenu} aria-label={`${exercise.name} options`} className="pressable grid size-11 place-items-center rounded-full text-text-2">
+        <button type="button" onClick={onMenu} aria-label={`${exercise.name} options`} className="pressable grid size-11 place-items-center rounded-full bg-surface-2 text-text-2">
           <Icon name="more" size={22} />
         </button>
       </header>
 
       {hint && !workingDone && !hintApplied && (
-        <div className="mx-3 mt-2 flex items-center gap-3 rounded-[12px] bg-accent-soft py-2 pr-2 pl-3">
+        <div className="mx-3 mt-2 flex items-center gap-3 rounded-[18px] bg-accent-soft py-2 pr-2 pl-3.5">
           <Icon name="arrowUp" size={18} strokeWidth={2.5} className="shrink-0 text-accent-ink" />
           <p className="min-w-0 flex-1 text-[14px] leading-snug">
             You hit {hint.repMax}+ reps on every set last time. Try{' '}
@@ -113,7 +113,7 @@ export function ExerciseCard({ we, exercise, history, settings, onMenu, large }:
             placeholder={exercise.notes || 'Notes for this exercise…'}
             aria-label={`${exercise.name} notes`}
             rows={2}
-            className="block w-full resize-none rounded-[10px] bg-surface-2 px-3 py-2 text-[16px] text-text outline-none placeholder:text-text-3"
+            className="block w-full resize-none rounded-[var(--radius-field)] bg-surface-2 px-3 py-2 text-[16px] text-text outline-none placeholder:text-text-3"
           />
         </div>
       )}

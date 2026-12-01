@@ -39,7 +39,7 @@ export function Page({
     if (!root || !target) return;
     const io = new IntersectionObserver(
       ([entry]) => setCompact(!entry.isIntersecting),
-      { root, threshold: 0, rootMargin: '-56px 0px 0px 0px' },
+      { root, threshold: 0, rootMargin: '-60px 0px 0px 0px' },
     );
     io.observe(target);
     return () => io.disconnect();
@@ -49,13 +49,13 @@ export function Page({
     <div className="relative h-full">
       <header className="pt-safe px-safe absolute inset-x-0 top-0 z-20">
         <div
-          className={`absolute inset-0 transition-opacity duration-200 ${compact ? 'chrome hairline-b opacity-100' : 'opacity-0'}`}
+          className={`scroll-edge-top absolute inset-x-0 top-0 -bottom-5 transition-opacity duration-300 ${compact ? 'opacity-100' : 'opacity-0'}`}
           aria-hidden="true"
         />
-        <div className="relative mx-auto flex h-11 w-full max-w-3xl items-center gap-2 px-2">
+        <div className="relative mx-auto flex h-[54px] w-full max-w-3xl items-center gap-2 px-4">
           <div className="flex min-w-0 flex-1 basis-0 items-center justify-start overflow-hidden">{leading}</div>
           <div
-            className={`max-w-[55%] min-w-0 shrink truncate text-[17px] font-semibold transition-opacity duration-200 ${compact ? 'opacity-100' : 'opacity-0'}`}
+            className={`max-w-[55%] min-w-0 shrink truncate text-[17px] font-bold tracking-tight transition-opacity duration-200 ${compact ? 'opacity-100' : 'opacity-0'}`}
             aria-hidden={largeTitle ? !compact : undefined}
           >
             {title}
@@ -65,9 +65,9 @@ export function Page({
       </header>
 
       <div ref={scrollRef} className={`scroller px-safe h-full ${className}`} data-page-scroller>
-        <div className="mx-auto w-full max-w-3xl" style={{ paddingTop: 'calc(env(safe-area-inset-top) + 44px)' }}>
+        <div className="mx-auto w-full max-w-3xl" style={{ paddingTop: 'calc(env(safe-area-inset-top) + 54px)' }}>
           {largeTitle && (
-            <h1 ref={titleRef} className="px-4 pt-1 pb-2 font-display text-[34px] leading-[41px] font-bold tracking-tight">
+            <h1 ref={titleRef} className="px-5 pt-0.5 pb-3 font-display text-[34px] leading-[41px] font-bold tracking-[-0.022em]">
               {title}
             </h1>
           )}

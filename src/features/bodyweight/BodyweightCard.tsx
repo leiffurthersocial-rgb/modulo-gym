@@ -20,10 +20,10 @@ export function BodyweightCard({ className = '' }: { className?: string }) {
   const recent = items.filter((e) => e.date >= Date.now() - 90 * 86_400_000);
 
   return (
-    <section className={`rounded-[18px] bg-surface p-4 ${className}`} aria-label="Bodyweight">
+    <section className={`card p-5 ${className}`} aria-label="Bodyweight">
       <div className="mb-2 flex items-start gap-2">
         <div className="min-w-0 flex-1">
-          <h2 className="text-[17px] font-semibold">Bodyweight</h2>
+          <h2 className="text-[19px] font-bold tracking-tight">Bodyweight</h2>
           {latest ? (
             <p className="text-[13px] text-text-2">Last weigh-in {relativeDay(latest.date).toLowerCase()}</p>
           ) : (
@@ -37,7 +37,7 @@ export function BodyweightCard({ className = '' }: { className?: string }) {
       {latest ? (
         <>
           <div className="mb-2 flex items-baseline gap-3">
-            <span className="text-[30px] font-bold tabular">
+            <span className="font-rounded text-[34px] font-semibold tabular">
               {formatNumber(displayWeight(latest.weightKg, units), 1)}
               <span className="ml-1 text-[17px] font-semibold text-text-2">{units}</span>
             </span>

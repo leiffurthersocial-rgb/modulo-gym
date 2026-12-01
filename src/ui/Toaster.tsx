@@ -11,13 +11,13 @@ function ToastView({ t }: { t: Toast }) {
   return (
     <div
       role="status"
-      className="animate-rise-in pointer-events-auto flex min-h-[48px] w-full max-w-md items-center gap-3 rounded-2xl bg-surface-3 py-1.5 pr-1.5 pl-4 text-[15px] text-text shadow-2xl shadow-black/40"
+      className="glass animate-pop-in pointer-events-auto flex min-h-[50px] w-full max-w-md items-center gap-3 rounded-full py-1.5 pr-1.5 pl-5 text-[15px] font-medium text-text"
     >
       <span className="flex-1">{t.message}</span>
       {t.actionLabel && (
         <button
           type="button"
-          className="pressable min-h-[40px] rounded-xl px-4 font-semibold text-accent-ink"
+          className="pressable min-h-[40px] rounded-full bg-accent px-4 font-semibold text-on-accent"
           onClick={() => {
             t.onAction?.();
             dismiss(t.id);

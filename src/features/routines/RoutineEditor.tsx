@@ -136,11 +136,11 @@ export function RoutineEditor({
           />
         </ListSection>
 
-        <h3 className="mx-8 mb-1.5 text-[13px] tracking-wide text-text-2 uppercase">
+        <h3 className="mx-5 mb-2 text-[19px] leading-tight font-bold tracking-tight text-text">
           Exercises{draft.exercises.length ? ` · ${draft.exercises.length}` : ''}
         </h3>
         {draft.exercises.length === 0 && (
-          <p className="mx-4 mb-3 rounded-[var(--radius-card)] bg-surface px-4 py-5 text-center text-[15px] text-text-2">
+          <p className="mx-4 mb-3 card px-4 py-5 text-center text-[15px] text-text-2">
             Add the exercises for this session in the order you do them.
           </p>
         )}
@@ -152,7 +152,7 @@ export function RoutineEditor({
             const ex = byId[re.exerciseId];
             const fallbackRest = resolveRest(undefined, ex, settings).seconds;
             return (
-              <div className="rounded-[var(--radius-card)] bg-surface pb-3">
+              <div className="card pb-3">
                 <div className="flex items-center pr-1">
                   {handle}
                   <div className="min-w-0 flex-1 py-2">

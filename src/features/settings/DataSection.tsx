@@ -124,7 +124,7 @@ export function DataSection() {
       <Sheet open={preview !== null} onClose={() => setPreview(null)} title="Import Backup" size="auto">
         {preview && (
           <div className="px-4 pt-2 pb-4">
-            <div className="rounded-[14px] bg-surface p-4">
+            <div className="rounded-[18px] bg-surface p-4">
               <dl className="grid grid-cols-2 gap-y-2 text-[15px]">
                 <dt className="text-text-2">Exported</dt>
                 <dd className="text-right">{preview.info.exportedAt ? format(preview.info.exportedAt, 'd MMM yyyy, HH:mm') : 'Unknown'}</dd>
@@ -203,7 +203,7 @@ export function DataSection() {
                 autoCapitalize="characters"
                 autoCorrect="off"
                 aria-label="Type DELETE to confirm"
-                className="mt-4 h-12 w-full rounded-[12px] bg-surface-2 text-center text-[17px] font-semibold tracking-widest outline-none focus:ring-2 focus:ring-danger"
+                className="mt-4 h-12 w-full rounded-[var(--radius-field)] bg-surface-2 text-center text-[17px] font-semibold tracking-widest outline-none focus:ring-2 focus:ring-danger"
               />
               <Button size="lg" block className="mt-3 !bg-danger !text-white" disabled={confirmText.trim().toUpperCase() !== 'DELETE'} onClick={() => void deleteEverything()}>
                 Delete everything

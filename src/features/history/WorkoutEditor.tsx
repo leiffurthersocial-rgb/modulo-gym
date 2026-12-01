@@ -92,7 +92,7 @@ export function WorkoutEditor({ open, onClose, workout }: { open: boolean; onClo
           const cols = columnsFor(ex?.trackingType ?? 'weight_reps', settings.units, ex?.equipment === 'bodyweight');
           const isPin = cols.load === 'pin';
           return (
-            <section key={we.id} className="mx-4 mb-5 rounded-[var(--radius-card)] bg-surface pb-2">
+            <section key={we.id} className="mx-4 mb-5 card pb-2">
               <div className="flex items-center gap-2 py-1 pr-1 pl-4">
                 <h3 className="flex-1 truncate text-[17px] font-semibold text-accent-ink">{ex?.name ?? 'Deleted exercise'}</h3>
                 <button

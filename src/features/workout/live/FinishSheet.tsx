@@ -60,8 +60,8 @@ export function FinishSheet({ open, onClose, workout }: { open: boolean; onClose
         </div>
         <div className="grid grid-cols-4 gap-2">
           {stats.map((s) => (
-            <div key={s.label} className="rounded-[14px] bg-surface px-1 py-3 text-center">
-              <div className="text-[19px] font-bold tabular">{s.value}</div>
+            <div key={s.label} className="rounded-[18px] bg-surface px-1 py-3 text-center">
+              <div className="font-rounded text-[20px] font-semibold tabular">{s.value}</div>
               <div className="mt-0.5 text-[12px] text-text-2">{s.label}</div>
             </div>
           ))}
@@ -106,7 +106,7 @@ export function FinishSheet({ open, onClose, workout }: { open: boolean; onClose
             Save workout
           </Button>
         ) : (
-          <p className="rounded-[14px] bg-surface p-4 text-center text-[15px] text-text-2">
+          <p className="rounded-[18px] bg-surface p-4 text-center text-[15px] text-text-2">
             No sets checked off yet. Tap ✓ on a set to log it, or discard this workout.
           </p>
         )}

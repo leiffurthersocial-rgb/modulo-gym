@@ -55,8 +55,8 @@ export default function WorkoutDetail() {
         <p className="-mt-1 mb-4 px-4 text-[15px] text-text-2">{format(workout.startedAt, "EEEE d MMMM yyyy 'at' HH:mm")}</p>
         <div className="mb-6 grid grid-cols-4 gap-2 px-4">
           {stats.map((s) => (
-            <div key={s.label} className="rounded-[14px] bg-surface px-1 py-3 text-center">
-              <div className="text-[18px] font-bold tabular">{s.value}</div>
+            <div key={s.label} className="rounded-[18px] bg-surface px-1 py-3 text-center">
+              <div className="font-rounded text-[19px] font-semibold tabular">{s.value}</div>
               <div className="mt-0.5 text-[12px] text-text-2">{s.label}</div>
             </div>
           ))}

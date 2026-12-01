@@ -114,7 +114,7 @@ export function NumberField({
           else e.currentTarget.blur();
         }
       }}
-      className={`h-11 w-full min-w-0 rounded-[10px] bg-surface-2 px-1 text-center text-[17px] font-semibold text-text tabular outline-none placeholder:font-normal placeholder:text-text-3 focus:bg-surface-3 focus:ring-2 focus:ring-accent ${className}`}
+      className={`h-11 w-full min-w-0 rounded-[var(--radius-field)] bg-surface-2 px-1 text-center text-[17px] font-semibold text-text tabular outline-none placeholder:font-normal placeholder:text-text-3 focus:bg-surface-3 focus:ring-2 focus:ring-accent ${className}`}
     />
   );
 }

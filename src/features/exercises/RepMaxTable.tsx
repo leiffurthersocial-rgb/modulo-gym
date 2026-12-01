@@ -19,10 +19,10 @@ export function RepMaxTable({ exercise, workouts, units }: { exercise: Exercise;
 
   return (
     <section className="mx-4 mb-7" aria-labelledby="repmax-h">
-      <h3 id="repmax-h" className="mb-1.5 px-4 text-[13px] tracking-wide text-text-2 uppercase">
+      <h3 id="repmax-h" className="mb-2 px-1 text-[19px] leading-tight font-bold tracking-tight text-text">
         Rep maxes
       </h3>
-      <div className="overflow-hidden rounded-[var(--radius-card)] bg-surface">
+      <div className="overflow-hidden card">
         <table className="w-full text-[15px] tabular">
           <thead>
             <tr className="text-left text-[12px] font-semibold tracking-wide text-text-2 uppercase">
