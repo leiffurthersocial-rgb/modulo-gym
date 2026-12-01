@@ -3,6 +3,7 @@ import { formatDuration, formatNumber, displayWeight } from './units';
 
 /** Human-readable summary of one set, e.g. "100 kg × 5", "+20 kg × 8", "Pin 7 × 12". */
 export function formatSet(set: Pick<WorkoutSet, 'weight' | 'reps' | 'durationSec'>, tracking: TrackingType, units: Units): string {
+  if (isUnlogged(set)) return 'Not logged';
   const w = set.weight ?? 0;
   const reps = set.reps ?? 0;
   switch (tracking) {
@@ -21,4 +22,9 @@ export function formatSet(set: Pick<WorkoutSet, 'weight' | 'reps' | 'durationSec
     case 'pin_reps':
       return `Pin ${formatNumber(w)} × ${reps}`;
   }
+}
+
+/** A set marked done without any numbers (e.g. "couldn't log this time"). */
+export function isUnlogged(set: Pick<WorkoutSet, 'weight' | 'reps' | 'durationSec'>): boolean {
+  return !set.reps && !set.durationSec && !set.weight;
 }

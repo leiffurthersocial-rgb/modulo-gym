@@ -5,6 +5,8 @@ import { useWorkouts } from './workouts';
 
 interface ActiveWorkoutState {
   workout: Workout | null;
+  /** When the workout was last finished/discarded (lets the live screen skip its redirect). */
+  endedAt?: number;
   /** Selected exercise in the iPad two-pane layout. */
   focusedId: ID | null;
 }
@@ -133,18 +135,34 @@ export const workoutActions = {
   /** Removes the active workout and returns it (used by Finish/Discard). */
   take: (): Workout | null => {
     const w = useActiveWorkout.getState().workout;
-    useActiveWorkout.setState({ workout: null, focusedId: null });
+    useActiveWorkout.setState({ workout: null, focusedId: null, endedAt: Date.now() });
     return w;
   },
 };
 
-/** The finished workout to save: only completed sets, only exercises that have any. */
-export function finalizeWorkout(w: Workout, endedAt = Date.now()): Workout {
+/** Marks every unchecked set as done (values kept as entered, possibly empty). */
+export function markAllDone(w: Workout, at = Date.now()): Workout {
   return {
     ...w,
+    exercises: w.exercises.map((we) => ({
+      ...we,
+      sets: we.sets.map((s) => (s.completed ? s : { ...s, completed: true, completedAt: at })),
+    })),
+  };
+}
+
+/**
+ * The finished workout to save: only completed sets, only exercises that have
+ * any. With `includeUnchecked`, unchecked sets are saved as done too, so a
+ * workout can be recorded even when nothing was logged.
+ */
+export function finalizeWorkout(w: Workout, endedAt = Date.now(), includeUnchecked = false): Workout {
+  const src = includeUnchecked ? markAllDone(w, endedAt) : w;
+  return {
+    ...src,
     endedAt,
     updatedAt: endedAt,
-    exercises: w.exercises
+    exercises: src.exercises
       .map((we) => ({ ...we, sets: we.sets.filter((s) => s.completed) }))
       .filter((we) => we.sets.length > 0),
   };

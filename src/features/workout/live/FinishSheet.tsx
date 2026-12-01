@@ -1,10 +1,11 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { Workout } from '@/domain/types';
 import { summarize } from '@/domain/summary';
 import { formatDurationWords, formatVolume } from '@/domain/units';
 import { PR_LABEL } from '@/domain/prs';
-import { finalizeWorkout, workoutActions } from '@/stores/activeWorkout';
+import { finalizeWorkout, markAllDone, workoutActions } from '@/stores/activeWorkout';
+import { SwitchRow } from '@/ui/Controls';
 import { useExercises } from '@/stores/exercises';
 import { useWorkouts } from '@/stores/workouts';
 import { useSettings } from '@/stores/settings';
@@ -22,21 +23,31 @@ export function FinishSheet({ open, onClose, workout }: { open: boolean; onClose
   const addWorkout = useWorkouts((s) => s.add);
   const units = useSettings((s) => s.settings.units);
   const navigate = useNavigate();
+  const checked = workout.exercises.reduce((n, we) => n + we.sets.filter((s) => s.completed).length, 0);
+  const unchecked = workout.exercises.reduce((n, we) => n + we.sets.filter((s) => !s.completed).length, 0);
+  const [includeUnchecked, setIncludeUnchecked] = useState(false);
+  // Default on when nothing was ticked (e.g. you couldn't log this time).
+  useEffect(() => {
+    if (open) setIncludeUnchecked(checked === 0);
+  }, [open]);
   // Recompute when opened so the duration is accurate.
-  const summary = useMemo(() => (open ? summarize(workout, byId, history, Date.now()) : null), [open, workout, byId, history]);
+  const summary = useMemo(
+    () => (open ? summarize(includeUnchecked ? markAllDone(workout) : workout, byId, history, Date.now()) : null),
+    [open, workout, byId, history, includeUnchecked],
+  );
 
   if (!summary) return <Sheet open={false} onClose={onClose}>{null}</Sheet>;
 
   const save = () => {
     const w = workoutActions.take();
     if (!w) return;
-    const final = finalizeWorkout(w);
+    const final = finalizeWorkout(w, Date.now(), includeUnchecked);
     addWorkout(final);
     restTimerActions.skip();
-    flushMirror();
-    void snapshotNow('workout');
     onClose();
     navigate(`/history/${final.id}`, { replace: true });
+    flushMirror();
+    void snapshotNow('workout');
     toast(summary.prs.length ? `Workout saved · ${summary.prs.length} PR${summary.prs.length > 1 ? 's' : ''} 🎉` : 'Workout saved');
   };
 
@@ -64,7 +75,7 @@ export function FinishSheet({ open, onClose, workout }: { open: boolean; onClose
         <div className="grid grid-cols-4 gap-2">
           {stats.map((s) => (
             <div key={s.label} className="rounded-[18px] bg-surface px-1 py-3 text-center">
-              <div className="font-rounded text-[20px] font-semibold tabular">{s.value}</div>
+              <div className="font-rounded text-[17px] font-semibold whitespace-nowrap tabular">{s.value}</div>
               <div className="mt-0.5 text-[12px] text-text-2">{s.label}</div>
             </div>
           ))}
@@ -99,20 +110,22 @@ export function FinishSheet({ open, onClose, workout }: { open: boolean; onClose
           </ListSection>
         </div>
 
-        {summary.incompleteSets > 0 && (
-          <p className="mb-3 text-center text-[14px] text-text-2">
-            {summary.incompleteSets} unchecked set{summary.incompleteSets > 1 ? 's' : ''} won’t be saved.
-          </p>
+        {unchecked > 0 && (
+          <div className="-mx-4">
+            <ListSection
+              footer={
+                includeUnchecked
+                  ? 'Unchecked sets are saved as done. Any numbers you entered are kept, and empty ones show as “not logged”.'
+                  : `${unchecked} unchecked set${unchecked > 1 ? 's' : ''} won’t be saved.`
+              }
+            >
+              <SwitchRow title="Count unchecked sets as done" subtitle="For when you trained but couldn’t log" checked={includeUnchecked} onChange={setIncludeUnchecked} />
+            </ListSection>
+          </div>
         )}
-        {summary.completedSets > 0 ? (
-          <Button size="lg" block onClick={save}>
-            Save workout
-          </Button>
-        ) : (
-          <p className="rounded-[18px] bg-surface p-4 text-center text-[15px] text-text-2">
-            No sets checked off yet. Tap ✓ on a set to log it, or discard this workout.
-          </p>
-        )}
+        <Button size="lg" block onClick={save}>
+          Save workout
+        </Button>
         <Button size="lg" block variant="plain" className="mt-1" onClick={onClose}>
           Keep logging
         </Button>

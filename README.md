@@ -2,7 +2,8 @@
 
 An offline-first workout logger for iPad and iPhone in the style of Strong, Hevy and Lyfta. It installs to the home screen as a PWA, and **all data lives on the device**: no account, no backend.
 
-- **Routines** with target sets, rep ranges, RIR and per-exercise rest. "Start next" picks the routine you did least recently (Session A / B rotation).
+- **Programs and sessions**: group sessions (with target sets, rep ranges, RIR and per-exercise rest) into programs such as "Upper/Lower". One program is active, and "Start next" picks its session you did least recently.
+- **Log even when you can't**: tick sets without numbers, or save a workout with "Count unchecked sets as done". Those sets show as *Not logged* and are skipped when pre-filling next time.
 - **Live workout**: last time's numbers pre-filled, tap "previous" to copy, a ± keypad bar above the keyboard, swipe to delete, set types (warm-up/working/failure), live Epley e1RM and PR badges, progression hints, and autosave on every keystroke.
 - **Rest timer**: timestamp-based, so it stays correct when the screen locks. Big panel plus a slim bar, ±15 s, skip, beep. Precedence: routine → exercise → global (or compound/isolation) default.
 - **iPad landscape**: two panes, with the exercise list on the left and the active exercise's sets on the right.

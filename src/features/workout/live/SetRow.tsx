@@ -29,7 +29,7 @@ interface SetRowProps {
 }
 
 function previousLabel(p: WorkoutSet | undefined, columns: Columns, units: Settings['units']): string {
-  if (!p) return '—';
+  if (!p || (!p.reps && !p.durationSec && !p.weight)) return '—';
   const count = columns.count === 'sec' ? formatDuration(p.durationSec ?? 0) : String(p.reps ?? 0);
   if (!columns.load) return columns.count === 'sec' ? count : `${count} reps`;
   const load = columns.load === 'pin' ? formatNumber(p.weight ?? 0) : formatNumber(displayWeight(p.weight ?? 0, units));

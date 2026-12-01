@@ -84,7 +84,7 @@ function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <dt className="text-[12px] font-medium text-text-2">{label}</dt>
-      <dd className="font-rounded text-[26px] leading-tight font-semibold tracking-tight tabular">{value}</dd>
+      <dd className="font-rounded text-[22px] leading-tight font-semibold tracking-tight whitespace-nowrap tabular">{value}</dd>
     </div>
   );
 }

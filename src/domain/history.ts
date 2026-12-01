@@ -23,5 +23,15 @@ export function exerciseHistory(workouts: Workout[], exerciseId: ID, limit = Inf
   return out;
 }
 
-/** The most recent completed session of an exercise (for "previous" values). */
-export const lastSession = (workouts: Workout[], exerciseId: ID) => exerciseHistory(workouts, exerciseId, 1)[0];
+const hasNumbers = (s: WorkoutSet) => Boolean(s.reps || s.durationSec || s.weight);
+
+/**
+ * The most recent session of an exercise that has real numbers (for "previous"
+ * values, autofill and progression). Sessions saved without logging are skipped.
+ */
+export function lastSession(workouts: Workout[], exerciseId: ID): ExerciseSession | undefined {
+  for (const s of exerciseHistory(workouts, exerciseId)) {
+    if (s.sets.some(hasNumbers)) return { ...s, sets: s.sets.filter(hasNumbers) };
+  }
+  return undefined;
+}

@@ -43,3 +43,25 @@ describe('progression hint', () => {
     expect(progressionHint(we, bench, [], DEFAULT_SETTINGS)).toBeNull();
   });
 });
+
+describe('sets saved without numbers', () => {
+  it('are skipped when looking up last time’s values', async () => {
+    const { lastSession } = await import('./history');
+    const logged = hist([8, 8, 8], 60)[0];
+    const unlogged: Workout = {
+      ...logged,
+      id: 'later',
+      startedAt: 5,
+      exercises: [{ id: 'x', exerciseId: 'bench', notes: '', sets: [{ id: 'u1', type: 'working', completed: true }] }],
+    };
+    const last = lastSession([unlogged, logged], 'bench');
+    expect(last?.workoutId).toBe('w');
+    expect(last?.sets.every((s) => s.weight === 60 || s.weight === 40)).toBe(true);
+  });
+
+  it('format as “Not logged”', async () => {
+    const { formatSet } = await import('./format');
+    expect(formatSet({}, 'weight_reps', 'kg')).toBe('Not logged');
+    expect(formatSet({ weight: 60, reps: 8 }, 'weight_reps', 'kg')).toBe('60 kg × 8');
+  });
+});

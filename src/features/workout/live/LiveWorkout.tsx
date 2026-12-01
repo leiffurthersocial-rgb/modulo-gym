@@ -52,7 +52,12 @@ export default function LiveWorkout() {
     if (twoPane && focused && focused.id !== focusedId) workoutActions.focus(focused.id);
   }, [twoPane, focused, focusedId]);
 
-  if (!workout) return <Navigate to="/workout" replace />;
+  if (!workout) {
+    // Just finished or discarded: that action navigates on its own.
+    const ended = useActiveWorkout.getState().endedAt;
+    if (ended && Date.now() - ended < 3000) return null;
+    return <Navigate to="/workout" replace />;
+  }
 
   const menuWe = exercises.find((e) => e.id === menuFor);
   const menuEx = menuWe ? byId[menuWe.exerciseId] : undefined;

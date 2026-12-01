@@ -14,7 +14,7 @@ import { Button } from '@/ui/Button';
 import { Sheet } from '@/ui/Sheet';
 import { ListRow, ListSection } from '@/ui/List';
 import { PillSelect } from '@/ui/PillSelect';
-import { toast, undoToast } from '@/ui/toast';
+import { undoToast } from '@/ui/toast';
 import { columnsFor } from './columns';
 import { SET_GRID, SetRow } from './SetRow';
 
@@ -56,12 +56,10 @@ export function ExerciseCard({ we, exercise, history, settings, onMenu, large }:
       const needsReps = columns.count === 'reps' && !(s.reps && s.reps > 0);
       const needsTime = columns.count === 'sec' && !(s.durationSec && s.durationSec > 0);
       if (needsReps || needsTime) {
+        // Fill from last time when we can; otherwise it's saved as done without numbers.
         const p = previous[we.sets.indexOf(s)];
         if (p && (p.reps || p.durationSec)) {
           workoutActions.updateSet(we.id, setId, { weight: s.weight ?? p.weight, reps: p.reps, durationSec: p.durationSec });
-        } else {
-          toast(needsReps ? 'Enter your reps first' : 'Enter the time first');
-          return;
         }
       }
     }
