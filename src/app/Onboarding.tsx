@@ -11,6 +11,8 @@ import { Icon, type IconName } from '@/ui/icons';
 import { ListSection } from '@/ui/List';
 import { SwitchRow } from '@/ui/Controls';
 import { RoutineEditor } from '@/features/routines/LazyRoutineEditor';
+import { useNavigate } from 'react-router-dom';
+import { isSyncConfigured } from '@/sync/supabase';
 
 const REST_PRESETS = [60, 90, 120, 180];
 
@@ -23,6 +25,7 @@ export function Onboarding() {
   const addRoutine = useRoutines((s) => s.add);
   const [building, setBuilding] = useState(false);
   const showInstallHint = isIOS() && !isStandalone();
+  const navigate = useNavigate();
 
   const finish = () => updateMeta({ onboarded: true });
 
@@ -155,6 +158,18 @@ export function Onboarding() {
           <Button size="lg" block variant="secondary" onClick={finish}>
             Skip for now
           </Button>
+        )}
+        {step === 0 && isSyncConfigured() && (
+          <button
+            type="button"
+            className="mt-2 min-h-11 w-full text-[15px] font-medium text-accent-ink"
+            onClick={() => {
+              finish();
+              navigate('/settings#sync');
+            }}
+          >
+            Already use Modulo? Sign in to sync
+          </button>
         )}
       </div>
 

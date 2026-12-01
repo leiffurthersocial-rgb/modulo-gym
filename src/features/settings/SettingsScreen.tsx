@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import type { Theme, Units } from '@/domain/types';
 import { restOptions } from '@/domain/rest';
 import { formatNumber } from '@/domain/units';
@@ -14,6 +15,7 @@ import { toast } from '@/ui/toast';
 import { PlateCalculator } from './PlateCalculator';
 import { ApplyRestSheet } from './ApplyRestSheet';
 import { DataSection } from './DataSection';
+import { SyncSection } from './SyncSection';
 
 const INCREMENT_OPTIONS: Record<Units, number[]> = { kg: [0.25, 0.5, 1, 1.25, 2, 2.5, 5, 10], lb: [0.5, 1, 2.5, 5, 10, 20] };
 const BAR_OPTIONS: Record<Units, number[]> = { kg: [0, 5, 7, 10, 15, 20, 25], lb: [0, 10, 15, 25, 35, 45, 55] };
@@ -21,6 +23,10 @@ const BAR_OPTIONS: Record<Units, number[]> = { kg: [0, 5, 7, 10, 15, 20, 25], lb
 export default function SettingsScreen() {
   const s = useSettings((st) => st.settings);
   const update = useSettings((st) => st.update);
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash === '#sync') window.setTimeout(() => document.getElementById('sync')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 300);
+  }, [hash]);
   const [plates, setPlates] = useState(false);
   const [applyRest, setApplyRest] = useState(false);
   const u = s.units;
@@ -138,6 +144,10 @@ export default function SettingsScreen() {
             </div>
           </div>
         </ListSection>
+
+        <div id="sync" style={{ scrollMarginTop: 'calc(env(safe-area-inset-top) + 56px)' }}>
+          <SyncSection />
+        </div>
 
         <DataSection />
 

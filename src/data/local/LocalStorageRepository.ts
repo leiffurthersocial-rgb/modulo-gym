@@ -57,7 +57,8 @@ export class LocalStorageRepository implements Repository {
     // Merge any built-in exercises this install hasn't seen yet (never overwrites edits).
     if (meta.seedVersion < SEED_VERSION) {
       const have = new Set(exercises.map((e) => e.id));
-      exercises = [...exercises, ...seedExercises(this.now()).filter((e) => !have.has(e.id))];
+      // Built-ins get updatedAt 0 so an untouched copy never wins a sync conflict over an edit.
+      exercises = [...exercises, ...seedExercises(0).filter((e) => !have.has(e.id))];
       meta.seedVersion = SEED_VERSION;
     }
 
