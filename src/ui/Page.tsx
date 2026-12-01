@@ -67,7 +67,7 @@ export function Page({
       <div ref={scrollRef} className={`scroller px-safe h-full ${className}`} data-page-scroller>
         <div className="mx-auto w-full max-w-3xl" style={{ paddingTop: 'calc(env(safe-area-inset-top) + 54px)' }}>
           {largeTitle && (
-            <h1 ref={titleRef} className="px-5 pt-0.5 pb-3 font-display text-[34px] leading-[41px] font-bold tracking-[-0.022em]">
+            <h1 ref={titleRef} className="px-5 pt-0.5 pb-3 font-display text-[34px] leading-[41px] font-extrabold tracking-[-0.025em]">
               {title}
             </h1>
           )}

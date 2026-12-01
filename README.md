@@ -21,7 +21,7 @@ npm test             # Vitest unit tests
 npm run typecheck    # tsc, strict
 npm run build        # type-check + production build into dist/
 npm run preview      # serve the production build (service worker enabled)
-npm run icons        # regenerate PNG icons + iOS splash screens from public/icon.svg
+npm run icons        # regenerate PNG icons (from public/icon.svg) + iOS splash screens (scripts/generate-splash.mjs)
 ```
 
 To try it on your iPad over the LAN: `npm run build && npx vite preview --host`, then open `http://<your-computer-ip>:4173` in Safari. Note that service workers need HTTPS except on localhost, so test install and offline behaviour on the Vercel URL.
@@ -43,6 +43,16 @@ When a new version is deployed, the installed app shows **"A new version of Modu
 
 > Safari and the installed app keep **separate storage** on iOS. Set up and log in the installed app, not in a Safari tab.
 > Deleting the home-screen icon deletes the app's data. Keep backups.
+
+## How your data is protected
+
+Everything stays on the device, saved in two independent places:
+
+1. **localStorage**: the main store. Written synchronously on every change, so a crash or force-quit mid-workout loses nothing.
+2. **IndexedDB mirror**: a second full copy, refreshed about a second after each change and whenever the app goes to the background. If localStorage is ever emptied or unreadable, Modulo restores from the mirror automatically on the next launch and tells you.
+3. **Restore points** (Settings → Data → Restore points): automatic snapshots once a day, after every finished workout, and before any import or restore. The newest 15 are kept. Restoring first saves your current data as a new restore point, so a restore can always be undone.
+
+All three live inside the app's storage on this device, so deleting the home-screen app removes them too. Keep exporting backups to Files or iCloud Drive.
 
 ## Back up your data
 

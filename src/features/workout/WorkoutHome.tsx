@@ -20,6 +20,7 @@ import { RoutineEditor } from '@/features/routines/LazyRoutineEditor';
 const RoutineReorderList = lazy(() => import('@/features/routines/RoutineReorderList'));
 import { startWorkout } from './startWorkout';
 import { BackupReminder } from './BackupReminder';
+import { WeekSummary } from './WeekSummary';
 
 export default function WorkoutHome() {
   const routines = useRoutines((s) => s.items);
@@ -52,6 +53,8 @@ export default function WorkoutHome() {
         <BackupReminder />
 
         {active && <ResumeCard name={active.name} startedAt={active.startedAt} onResume={() => navigate('/live')} />}
+
+        <WeekSummary />
 
         {!active && next && <UpNextCard routine={next} lastDone={lastDone.get(next.id)} onStart={() => start(next)} />}
 
@@ -128,7 +131,7 @@ function UpNextCard({ routine, lastDone, onStart }: { routine: Routine; lastDone
     <section
       aria-label="Up next"
       className="animate-rise-in relative overflow-hidden card rounded-[var(--radius-panel)] p-6"
-      style={{ backgroundImage: 'radial-gradient(140% 100% at 100% 0%, var(--accent-soft), transparent 62%)' }}
+      style={{ backgroundImage: 'var(--hero-glow)' }}
     >
       <div className="flex items-center gap-1.5 text-[13px] font-semibold tracking-wide text-accent-ink uppercase">
         <Icon name="sparkle" size={14} strokeWidth={2.5} /> Up next
@@ -151,9 +154,9 @@ function ResumeCard({ name, startedAt, onResume }: { name: string; startedAt: nu
     <button
       type="button"
       onClick={onResume}
-      className="pressable flex items-center gap-4 rounded-[var(--radius-panel)] bg-accent p-5 text-left text-on-accent shadow-[0_8px_24px_color-mix(in_srgb,var(--accent)_30%,transparent)]"
+      className="pressable flex items-center gap-4 rounded-[var(--radius-panel)] bg-accent-grad p-5 text-left text-on-accent shadow-[0_10px_30px_-8px_rgb(217_58_16/0.6)]"
     >
-      <span className="grid size-12 place-items-center rounded-full bg-on-accent/10">
+      <span className="grid size-12 place-items-center rounded-full bg-white/15">
         <Icon name="timer" size={26} strokeWidth={2.4} />
       </span>
       <span className="min-w-0 flex-1">

@@ -11,7 +11,7 @@ function ToastView({ t }: { t: Toast }) {
   return (
     <div
       role="status"
-      className="glass animate-pop-in pointer-events-auto flex min-h-[50px] w-full max-w-md items-center gap-3 rounded-full py-1.5 pr-1.5 pl-5 text-[15px] font-medium text-text"
+      className="glass animate-pop-in pointer-events-auto flex min-h-[50px] w-full max-w-md items-center gap-3 rounded-[25px] py-1.5 pr-1.5 pl-5 text-[15px] font-medium text-text"
     >
       <span className="flex-1">{t.message}</span>
       {t.actionLabel && (

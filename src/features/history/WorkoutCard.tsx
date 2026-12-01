@@ -21,36 +21,45 @@ export function workoutStats(w: Workout, byId: Record<ID, Exercise>) {
 
 export function WorkoutCard({ w, byId, units, prCount, onClick }: { w: Workout; byId: Record<ID, Exercise>; units: Units; prCount: number; onClick: () => void }) {
   const st = workoutStats(w, byId);
+  const stats = [
+    { label: 'Time', value: formatDurationWords(st.durationSec) },
+    { label: 'Volume', value: st.volume > 0 ? formatVolume(st.volume, units) : '–' },
+    { label: 'Sets', value: String(st.sets) },
+  ];
   return (
-    <button type="button" onClick={onClick} className="pressable block w-full card p-4 text-left">
-      <div className="flex items-start gap-2">
-        <div className="min-w-0 flex-1">
-          <div className="truncate text-[17px] font-semibold">{w.name}</div>
-          <div className="text-[13px] text-text-2">{format(w.startedAt, 'EEEE d MMM · HH:mm')}</div>
-        </div>
-        {prCount > 0 && (
-          <span className="flex items-center gap-1 rounded-full bg-accent px-2 py-0.5 text-[12px] font-bold text-on-accent">
-            <Icon name="trophy" size={12} strokeWidth={2.75} />
-            {prCount}
-          </span>
-        )}
-        <Icon name="chevronRight" size={16} strokeWidth={2.5} className="mt-1 shrink-0 text-text-3" />
-      </div>
-      <div className="mt-2.5 flex gap-4 text-[14px] text-text-2 tabular">
-        <span className="flex items-center gap-1">
-          <Icon name="clock" size={14} /> {formatDurationWords(st.durationSec)}
+    <button type="button" onClick={onClick} className="card pressable block w-full p-5 text-left">
+      <div className="flex items-center gap-3">
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent-grad text-on-accent">
+          <Icon name="dumbbell" size={20} strokeWidth={2.4} />
         </span>
-        <span>{st.sets} sets</span>
-        {st.volume > 0 && <span>{formatVolume(st.volume, units)}</span>}
+        <div className="min-w-0 flex-1">
+          <div className="truncate text-[18px] leading-tight font-bold tracking-tight">{w.name}</div>
+          <div className="text-[13px] text-text-2">{format(w.startedAt, "EEEE d MMM 'at' HH:mm")}</div>
+        </div>
+        <Icon name="chevronRight" size={16} strokeWidth={2.5} className="shrink-0 text-text-3" />
       </div>
-      <ul className="mt-2.5 space-y-0.5 text-[14px]">
-        {w.exercises.slice(0, 5).map((we) => (
-          <li key={we.id} className="truncate">
-            <span className="text-text-2 tabular">{we.sets.filter((s) => s.completed).length} × </span>
-            {byId[we.exerciseId]?.name ?? 'Deleted exercise'}
+      <dl className="mt-4 grid grid-cols-3 gap-2">
+        {stats.map((x) => (
+          <div key={x.label}>
+            <dt className="text-[12px] font-medium text-text-2">{x.label}</dt>
+            <dd className="font-rounded text-[21px] leading-tight font-semibold tabular">{x.value}</dd>
+          </div>
+        ))}
+      </dl>
+      {prCount > 0 && (
+        <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-[13px] font-semibold text-accent-ink">
+          <Icon name="trophy" size={14} strokeWidth={2.5} />
+          {prCount} personal record{prCount === 1 ? '' : 's'}
+        </div>
+      )}
+      <ul className="mt-3 space-y-1 border-t-[0.5px] border-separator pt-3 text-[14px]">
+        {w.exercises.slice(0, 4).map((we) => (
+          <li key={we.id} className="flex gap-2 truncate">
+            <span className="w-7 shrink-0 text-text-2 tabular">{we.sets.filter((x) => x.completed).length}×</span>
+            <span className="truncate">{byId[we.exerciseId]?.name ?? 'Deleted exercise'}</span>
           </li>
         ))}
-        {w.exercises.length > 5 && <li className="text-text-2">+{w.exercises.length - 5} more</li>}
+        {w.exercises.length > 4 && <li className="pl-9 text-text-2">+{w.exercises.length - 4} more</li>}
       </ul>
     </button>
   );

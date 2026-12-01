@@ -28,7 +28,7 @@ export function MiniWorkoutBar() {
         onClick={() => navigate('/live')}
         className="glass animate-pop-in pressable pointer-events-auto flex h-[54px] w-full max-w-[460px] items-center gap-3 rounded-full pr-5 pl-[7px] text-left"
       >
-        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-on-accent">
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent-grad text-on-accent">
           <Icon name="dumbbell" size={20} strokeWidth={2.4} />
         </span>
         <span className="min-w-0 flex-1">

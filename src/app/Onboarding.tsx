@@ -12,7 +12,7 @@ import { ListSection } from '@/ui/List';
 import { SwitchRow } from '@/ui/Controls';
 import { RoutineEditor } from '@/features/routines/LazyRoutineEditor';
 
-const REST_PRESETS = [60, 90, 120, 180];
+const REST_PRESETS = [60, 90, 120, 150, 180];
 
 /** First-launch setup: units → rest time → first routine. */
 export function Onboarding() {
@@ -98,14 +98,14 @@ export function Onboarding() {
           <>
             <h1 className="text-[30px] leading-tight font-bold tracking-tight">Default rest time</h1>
             <p className="mt-2 text-[17px] text-text-2">Used unless an exercise or routine sets its own.</p>
-            <div className="mt-8 grid grid-cols-4 gap-2">
+            <div className="mt-8 grid grid-cols-5 gap-2">
               {REST_PRESETS.map((s) => (
                 <button
                   key={s}
                   type="button"
                   aria-pressed={settings.defaultRestSeconds === s}
                   onClick={() => updateSettings({ defaultRestSeconds: s })}
-                  className={`pressable h-16 rounded-[18px] border-2 text-[20px] font-bold tabular ${
+                  className={`pressable h-16 rounded-[18px] border-2 font-rounded text-[18px] font-semibold tabular ${
                     settings.defaultRestSeconds === s ? 'border-accent bg-accent-soft' : 'border-transparent bg-surface'
                   }`}
                 >

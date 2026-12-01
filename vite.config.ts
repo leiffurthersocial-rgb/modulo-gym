@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
 
-const SPLASH_COLOR = '#0B0B0C';
+const SPLASH_COLOR = '#0A0A0B';
 
 export default defineConfig({
   define: {

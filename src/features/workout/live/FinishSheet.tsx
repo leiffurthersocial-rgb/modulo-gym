@@ -14,6 +14,7 @@ import { Button } from '@/ui/Button';
 import { Icon } from '@/ui/icons';
 import { ListSection } from '@/ui/List';
 import { toast } from '@/ui/toast';
+import { flushMirror, snapshotNow } from '@/app/safetyNet';
 
 export function FinishSheet({ open, onClose, workout }: { open: boolean; onClose: () => void; workout: Workout }) {
   const byId = useExercises((s) => s.byId);
@@ -32,6 +33,8 @@ export function FinishSheet({ open, onClose, workout }: { open: boolean; onClose
     const final = finalizeWorkout(w);
     addWorkout(final);
     restTimerActions.skip();
+    flushMirror();
+    void snapshotNow('workout');
     onClose();
     navigate(`/history/${final.id}`, { replace: true });
     toast(summary.prs.length ? `Workout saved · ${summary.prs.length} PR${summary.prs.length > 1 ? 's' : ''} 🎉` : 'Workout saved');

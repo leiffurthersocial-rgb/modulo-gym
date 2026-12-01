@@ -13,7 +13,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-accent text-on-accent font-semibold shadow-[0_1px_0_rgb(255_255_255/0.35)_inset]',
+  primary: 'bg-accent-grad text-on-accent font-semibold shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_8px_20px_-8px_rgb(217_58_16/0.65)]',
   secondary: 'bg-surface-2 text-text font-semibold',
   tinted: 'bg-accent-soft text-accent-ink font-semibold',
   plain: 'bg-transparent text-accent-ink font-semibold',

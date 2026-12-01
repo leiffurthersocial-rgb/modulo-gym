@@ -14,17 +14,21 @@
   color-scheme: dark;
   --bg: #000000;
   --bg-grouped: #000000;
-  --surface: #1c1c1e;
-  --surface-2: #2c2c2e;
-  --surface-3: #3a3a3c;
-  --separator: rgb(84 84 88 / 0.5);
+  --surface: #161618;
+  --surface-2: #232326;
+  --surface-3: #313135;
+  --separator: rgb(84 84 88 / 0.45);
   --text: #ffffff;
   --text-2: rgb(235 235 245 / 0.62);
   --text-3: rgb(235 235 245 / 0.32);
-  --accent: #c6f432;
-  --accent-ink: #c6f432;
-  --on-accent: #0b0b0c;
-  --accent-soft: rgb(198 244 50 / 0.15);
+  /* Ember: fills use the deep tone (white text ≥ 4.5:1), ink uses the bright tone */
+  --accent: #d93a10;
+  --accent-hi: #ff6a2b;
+  --accent-ink: #ff7a3d;
+  --on-accent: #ffffff;
+  --accent-soft: rgb(255 106 43 / 0.16);
+  --accent-grad: linear-gradient(135deg, #e5461a 0%, #d93a10 50%, #c2340c 100%);
+  --hero-glow: radial-gradient(120% 90% at 100% 0%, rgb(255 106 43 / 0.32), transparent 60%);
   --danger: #ff453a;
   --danger-soft: rgb(255 69 58 / 0.17);
   --warning: #ffd60a;
@@ -52,10 +56,13 @@
   --text: #000000;
   --text-2: rgb(60 60 67 / 0.7);
   --text-3: rgb(60 60 67 / 0.34);
-  --accent: #c6f432;
-  --accent-ink: #4a7000;
-  --on-accent: #0b0b0c;
-  --accent-soft: rgb(120 170 0 / 0.13);
+  --accent: #d93a10;
+  --accent-hi: #ff6a2b;
+  --accent-ink: #c2410c;
+  --on-accent: #ffffff;
+  --accent-soft: rgb(234 88 12 / 0.12);
+  --accent-grad: linear-gradient(135deg, #e5461a 0%, #d93a10 50%, #c2340c 100%);
+  --hero-glow: radial-gradient(120% 90% at 100% 0%, rgb(255 106 43 / 0.2), transparent 60%);
   --danger: #e5342a;
   --danger-soft: rgb(229 52 42 / 0.11);
   --warning: #a87e00;
@@ -85,6 +92,7 @@
   --color-accent-ink: var(--accent-ink);
   --color-on-accent: var(--on-accent);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-hi: var(--accent-hi);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --color-warning: var(--warning);
@@ -108,6 +116,17 @@
 
   --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+}
+
+/* Brand gradient fill (buttons, hero tiles) */
+.bg-accent-grad {
+  background: var(--accent-grad);
+}
+.text-gradient {
+  background: linear-gradient(120deg, var(--accent-hi), var(--accent-ink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Glass material: translucent, blurred, with a light top edge */

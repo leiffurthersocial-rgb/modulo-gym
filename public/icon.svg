@@ -1,19 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Modulo Gym mark: a monoline "M" that reads as two rising peaks (progress). -->
   <defs>
-    <radialGradient id="bg" cx="30%" cy="20%" r="95%">
-      <stop offset="0" stop-color="#1A1C17"/>
-      <stop offset="1" stop-color="#0B0B0C"/>
+    <linearGradient id="ember" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF7A3D"/>
+      <stop offset="0.5" stop-color="#E5461A"/>
+      <stop offset="1" stop-color="#B32E09"/>
+    </linearGradient>
+    <radialGradient id="sheen" cx="0.22" cy="0.12" r="0.85">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="1024" height="1024" fill="url(#bg)"/>
-  <!-- A "%" (modulo) drawn as a barbell: two plates joined by a bar -->
-  <g fill="none" stroke="#C6F432" stroke-linecap="round">
-    <line x1="318" y1="742" x2="706" y2="282" stroke-width="92"/>
-    <circle cx="340" cy="340" r="112" stroke-width="76"/>
-    <circle cx="684" cy="684" r="112" stroke-width="76"/>
-  </g>
-  <g fill="#C6F432">
-    <circle cx="340" cy="340" r="26"/>
-    <circle cx="684" cy="684" r="26"/>
-  </g>
+  <rect width="1024" height="1024" fill="url(#ember)"/>
+  <rect width="1024" height="1024" fill="url(#sheen)"/>
+  <path d="M232 716 L392 378 L512 586 L652 298 L792 716"
+        fill="none" stroke="#FFFFFF" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

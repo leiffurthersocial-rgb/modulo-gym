@@ -12,6 +12,8 @@ import { Button } from '@/ui/Button';
 import { Icon } from '@/ui/icons';
 import { toast } from '@/ui/toast';
 import { exportBackup } from './backupActions';
+import { RestorePoints } from './RestorePoints';
+import { snapshotNow, wipeSafetyNet } from '@/app/safetyNet';
 
 const PERSIST_LABEL = {
   granted: 'Protected',
@@ -23,7 +25,8 @@ const PERSIST_LABEL = {
 function formatBytes(n: number) {
   if (n < 1024) return `${n} B`;
   if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
-  return `${(n / 1024 / 1024).toFixed(2)} MB`;
+  if (n < 1024 ** 3) return `${(n / 1024 / 1024).toFixed(1)} MB`;
+  return `${(n / 1024 ** 3).toFixed(1)} GB`;
 }
 
 export function DataSection() {
@@ -31,12 +34,17 @@ export function DataSection() {
   const updateMeta = useMeta((s) => s.update);
   const fileRef = useRef<HTMLInputElement>(null);
   const [usage, setUsage] = useState<number | null>(null);
+  const [quota, setQuota] = useState<{ usage: number; quota: number } | null>(null);
+  const [showPoints, setShowPoints] = useState(false);
   const [preview, setPreview] = useState<{ snapshot: DataSnapshot; info: BackupPreview } | null>(null);
   const [deleteStep, setDeleteStep] = useState<0 | 1 | 2>(0);
   const [confirmText, setConfirmText] = useState('');
 
   useEffect(() => {
     void repository.usageBytes().then(setUsage);
+    void navigator.storage?.estimate?.().then((e) => {
+      if (e.usage !== undefined && e.quota) setQuota({ usage: e.usage, quota: e.quota });
+    });
   }, [meta]);
 
   const onExport = async () => {
@@ -63,6 +71,7 @@ export function DataSection() {
       meta: { ...preview.snapshot.meta, onboarded: true, installedAt: meta.installedAt, persist: meta.persist, lastBackupAt: Date.now() },
     };
     try {
+      await snapshotNow('before-import');
       await replaceAllData(repository, snapshot);
       setPreview(null);
       toast(`Imported ${preview.info.workouts} workouts`);
@@ -72,6 +81,7 @@ export function DataSection() {
   };
 
   const deleteEverything = async () => {
+    await wipeSafetyNet();
     await repository.clearAll();
     window.location.replace('/');
   };
@@ -84,7 +94,7 @@ export function DataSection() {
         header="Data"
         footer={
           <>
-            Everything is stored only on this device.{' '}
+            Saved on this device twice (main storage plus an automatic mirror), with restore points.{' '}
             {meta.lastBackupAt ? `Last backup ${format(meta.lastBackupAt, 'd MMM yyyy')}.` : 'No backup yet.'} Export regularly and keep the
             file in iCloud Drive or Files.
           </>
@@ -92,6 +102,7 @@ export function DataSection() {
       >
         <ListRow title="Export backup" subtitle="JSON file with all workouts, routines and settings" icon="download" onClick={() => void onExport()} />
         <ListRow title="Import backup" subtitle="Replace this device’s data with a backup" icon="upload" onClick={() => fileRef.current?.click()} />
+        <ListRow title="Restore points" subtitle="Automatic snapshots on this device" icon="clock" chevron onClick={() => setShowPoints(true)} />
         <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => void onFile(e.target.files?.[0])} />
       </ListSection>
 
@@ -113,12 +124,22 @@ export function DataSection() {
                   })
           }
         />
-        <ListRow title="Space used" icon="archive" iconTone="muted" detail={usage === null ? '…' : formatBytes(usage)} />
+        <ListRow title="Workout data" icon="archive" iconTone="muted" detail={usage === null ? '…' : formatBytes(usage)} />
+        {quota && (
+          <ListRow
+            title="Storage used / available"
+            icon="info"
+            iconTone="muted"
+            detail={`${formatBytes(quota.usage)} / ${formatBytes(quota.quota)}`}
+          />
+        )}
       </ListSection>
 
       <ListSection>
         <ListRow title="Delete all data" icon="trash" iconTone="danger" destructive onClick={() => setDeleteStep(1)} />
       </ListSection>
+
+      <RestorePoints open={showPoints} onClose={() => setShowPoints(false)} />
 
       {/* Import preview */}
       <Sheet open={preview !== null} onClose={() => setPreview(null)} title="Import Backup" size="auto">
